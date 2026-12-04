@@ -2,6 +2,8 @@
 
 Spielerische Lernseite für mehrere Fächer: `index.html` im Browser öffnen (läuft offline, KaTeX liegt in `katex/`). Startseite = Fachauswahl; XP, Level und Serie zählen fächerübergreifend.
 
+Zu jedem Thema mit Formeln (Mathe, BWL, Bau) gibt es neben dem Spickzettel eine **Formelsammlung** – einzeln am Thema oder gesammelt pro Fach (`formeln:FS([Name, Formel], …)` im Thema).
+
 **Mathe** (`mathe.js`): LGS & Interpolation · Vektoren & Geraden · Skalarprodukt & Winkel · Ebenen & Vektorprodukt · Abstände · Komplexe Zahlen · Polarform, Wurzeln & Logarithmus · Polynomdivision & Restsatz – dazu die passenden Aufgaben der Probeklausur HM1 (2014).
 
 **BWL** (`bwl.js`, nur prüfungsrelevante Teile aus ABWL I und Management): Grundlagen & Ziele · Rentabilität & Leverage · Rechtsformen · Zusammenarbeit von Unternehmen · Organisation · Rechnungswesen · Finanzierung & Investition · Management, Ziele & Unternehmenskultur · Strategische Analyse · Strategien & BCG-Matrix.
