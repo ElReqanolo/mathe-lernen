@@ -45,7 +45,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 @media (prefers-reduced-motion:reduce){.conf,.shake{animation:none;display:none}}
 table.h{border-collapse:collapse;margin:.5rem 0}
 table.h td{border:1px solid #cfc8f5;padding:.2rem .6rem;text-align:center}
-svg.plot{max-width:100%;height:auto;background:#fff;border-radius:10px;display:block;margin:.5rem 0}
 svg.gauss{max-width:100%;touch-action:manipulation;cursor:crosshair;background:#fff;border-radius:10px}
 .theory h3{color:var(--pri);margin-bottom:.2rem}
 .pkq{padding:.6rem 0;border-top:1px solid #eee}.pkq summary{cursor:pointer;color:var(--pri);font-weight:600;margin-top:.4rem}.pkb.sel{background:var(--pri);color:#fff}
@@ -101,17 +100,6 @@ function parseNum(s){
 function close(v,a,mod){let d=Math.abs(v-a);if(mod){d=md(v-a,mod);d=Math.min(d,mod-d)}return d<=(mod===360?0.6:0.02+0.002*Math.abs(a))}
 
 // ---------- SVG ----------
-const det=M=>M.length===1?M[0][0]:M[0].reduce((s,x,j)=>s+(j%2?-1:1)*x*det(M.slice(1).map(r=>r.filter((_,k)=>k!==j))),0);
-const Mtex=M=>`\\begin{pmatrix}${M.map(r=>r.join('&')).join('\\\\')}\\end{pmatrix}`;
-let plotN=0;
-// Funktionsgraph als SVG; Sprünge (Polstellen) unterbrechen die Linie
-function plot(fn,{x0=-5,x1=5,y0=-4,y1=4,ys=1,W=440,H=260,va=[],ha=[]}={}){const sx=x=>(x-x0)/(x1-x0)*W,sy=y=>H-(y-y0)/(y1-y0)*H,id='cp'+(++plotN);let g='',d='',pen=false,prev=0;
-  for(let x=Math.ceil(x0);x<=x1;x++)g+=`<line x1="${sx(x)}" y1="0" x2="${sx(x)}" y2="${H}" stroke="${x?'#eee':'#333'}"/>`+(x?`<text x="${sx(x)}" y="${sy(0)+13}" font-size="10" text-anchor="middle" fill="#777">${x}</text>`:'');
-  for(let y=Math.ceil(y0/ys)*ys;y<=y1;y+=ys)g+=`<line x1="0" y1="${sy(y)}" x2="${W}" y2="${sy(y)}" stroke="${Math.abs(y)<1e-9?'#333':'#eee'}"/>`+(Math.abs(y)>1e-9?`<text x="${sx(0)-4}" y="${sy(y)+4}" font-size="10" text-anchor="end" fill="#777">${fmt(y).replace('{,}',',')}</text>`:'');
-  g+=va.map(x=>`<line x1="${sx(x)}" y1="0" x2="${sx(x)}" y2="${H}" stroke="#d6334a" stroke-dasharray="5 4"/>`).join('')+ha.map(y=>`<line x1="0" y1="${sy(y)}" x2="${W}" y2="${sy(y)}" stroke="#d6334a" stroke-dasharray="5 4"/>`).join('');
-  for(let i=0;i<=1200;i++){const x=x0+(x1-x0)*i/1200,y=fn(x),ok=isFinite(y)&&Math.abs(y)<(y1-y0)*4;
-    d+=(ok&&pen&&Math.abs(y-prev)<(y1-y0)?'L':'M')+sx(x).toFixed(1)+','+sy(ok?y:0).toFixed(1);if(!ok)d=d.replace(/M[^ML]*$/,'');pen=ok;prev=y}
-  return `<svg class="plot" viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Funktionsgraph"><clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath>${g}<path d="${d}" fill="none" stroke="var(--pri)" stroke-width="2.5" clip-path="url(#${id})"/></svg>`}
 function gaussSvg(id,R=5){const s=30,W=(2*R+2)*s,o=W/2;let g='';
   for(let i=-R;i<=R;i++){g+=`<line x1="${o+i*s}" y1="${s}" x2="${o+i*s}" y2="${W-s}" stroke="${i?'#eee':'#333'}"/><line x1="${s}" y1="${o+i*s}" x2="${W-s}" y2="${o+i*s}" stroke="${i?'#eee':'#333'}"/>`;
     if(i)g+=`<text x="${o+i*s}" y="${o+14}" font-size="10" text-anchor="middle" fill="#888">${i}</text><text x="${o-6}" y="${o-i*s+3}" font-size="10" text-anchor="end" fill="#888">${i}i</text>`}
@@ -248,64 +236,6 @@ polydiv:()=>{const a=rnz(-2,2),b=ri(-3,3),c=ri(-3,3),x0=rnz(-3,3),r=ri(-4,4),p=[
 teilbar:()=>{const x0=rnz(-3,3),q=[1,ri(-3,3),ri(-3,3)],yes=Math.random()<.5,r=yes?0:rnz(-4,4),p=[q[0],q[1]-x0,q[2]-q[1]*x0,r-q[2]*x0],pv=p.reduce((s,k)=>s*x0+k,0);
   return{q:`Ist $p(x)=${lin(p,['x^3','x^2','x',''])}$ ohne Rest durch $(${lin([1,-x0],['x',''])})$ teilbar?`,choices:['ja','nein'],correct:yes?0:1,
   sol:`$p(x)$ ist durch $(x-x_0)$ teilbar ⇔ $p(x_0)=0$ ($x_0$ ist Nullstelle).<br>$p(${x0})=${pv}$ ⇒ ${yes?'teilbar ✓':'nicht teilbar (Rest '+pv+')'}`}},
-abl:()=>{const X0=[[0,'0'],[1,'1'],[-1,'-1'],[2,'2'],[0.5,'\\tfrac12']];const T=[
- ()=>{const a=rnz(-3,3),b=ri(-3,3),u=lin([a,b],['x^2','']);return{f:`\\sin(${u})`,d:`${fmt(2*a)}x\\cos(${u})`,F:x=>2*a*x*Math.cos(a*x*x+b),r:`Kettenregel: äußere Ableitung $\\cos(\\dots)$ mal innere Ableitung $${fmt(2*a)}x$.`}},
- ()=>{const a=ri(1,3),b=ri(1,3),s=ri(1,3),x0=ri(1,3),c=s*s-b*x0,u=lin([b,c],['x','']);return{x0:[x0,String(x0)],f:`\\cos\\left(${a===1?'':a}\\sqrt{${u}}\\right)`,d:`-\\sin\\left(${a===1?'':a}\\sqrt{${u}}\\right)\\cdot\\frac{${a*b}}{2\\sqrt{${u}}}`,F:x=>-Math.sin(a*Math.sqrt(b*x+c))*a*b/(2*Math.sqrt(b*x+c)),r:`Doppelte Kettenregel (wie Klausur 1a): $(\\cos u)'=-\\sin u$, $(\\sqrt v)'=\\frac{1}{2\\sqrt v}$, $(${u})'=${b}$.`}},
- ()=>{const a=rnz(-3,3),b=ri(-3,3),c=rnz(-2,2);return{f:`(${lin([a,b],['x',''])})\\,e^{${lin([c],['x'])}}`,d:`\\left(${lin([c*a,a+c*b],['x',''])}\\right)e^{${lin([c],['x'])}}`,F:x=>(a+c*(a*x+b))*Math.exp(c*x),r:`Produktregel $(uv)'=u'v+uv'$ mit $u=${lin([a,b],['x',''])},\\ v=e^{${lin([c],['x'])}}$, $v'=${c}e^{${lin([c],['x'])}}$.`}},
- ()=>{const n=ri(2,3);return{x0:pick([[1,'1'],[2,'2'],[3,'3']]),f:`x^${n}\\ln x`,d:`${n}x^{${n-1}}\\ln x+x^{${n-1}}`,F:x=>n*x**(n-1)*Math.log(x)+x**(n-1),r:`Produktregel: $(x^${n})'=${n}x^{${n-1}}$, $(\\ln x)'=\\frac1x$.`}},
- ()=>{const a=rnz(1,3),b=ri(-4,4);return{x0:pick([[0,'0'],[Math.PI/2,'\\tfrac{\\pi}{2}'],[Math.PI,'\\pi']]),f:`\\sin x-(${lin([a,b],['x',''])})\\cos x`,d:`${lin([1-a],['\\cos x'])}+(${lin([a,b],['x',''])})\\sin x`,F:x=>(1-a)*Math.cos(x)+(a*x+b)*Math.sin(x),r:`Wie Klausur 1b: Produktregel beim zweiten Summanden, $(\\cos x)'=-\\sin x$ – Minuszeichen beachten!`}},
- ()=>{let a,b,c,d;do{a=rnz(-3,3);b=ri(-3,3);c=rnz(-2,2);d=ri(-3,3)}while(a*d-b*c===0);const x0=pick(X0.filter(p=>c*p[0]+d));return{x0,f:`\\frac{${lin([a,b],['x',''])}}{${lin([c,d],['x',''])}}`,d:`\\frac{${a*d-b*c}}{(${lin([c,d],['x',''])})^2}`,F:x=>(a*d-b*c)/(c*x+d)**2,r:`Quotientenregel $\\left(\\frac uv\\right)'=\\frac{u'v-uv'}{v^2}$: $\\frac{${a}(${lin([c,d],['x',''])})-${par(c)}(${lin([a,b],['x',''])})}{(\\dots)^2}$`}},
- ()=>{const a=rnz(-2,2),b=ri(-2,2),u=lin([a,b],['x^2','x']);return{x0:pick([[0,'0'],[1,'1'],[-1,'-1']]),f:`e^{${u}}`,d:`(${lin([2*a,b],['x',''])})\\,e^{${u}}`,F:x=>(2*a*x+b)*Math.exp(a*x*x+b*x),r:`Kettenregel: $(e^{u})'=u'\\,e^{u}$.`}},
- ()=>{const a=ri(1,3),b=ri(1,4),u=lin([a,b],['x^2','']);return{f:`\\ln(${u})`,d:`\\frac{${2*a}x}{${u}}`,F:x=>2*a*x/(a*x*x+b),r:`Kettenregel: $(\\ln u)'=\\frac{u'}{u}$.`}}];
- const g=pick(T)(),[x0,xt]=g.x0||pick(X0),v=g.F(x0);
- return{q:`Bilde die Ableitung von $f(x)=${g.f}$ und berechne $f'(${xt})$.`,fields:[{l:`f'(${xt})`,a:v}],sol:`$f'(x)=${g.d}$<br>${g.r}<br>$f'(${xt})\\approx${fmt(v)}$`}},
-lim:()=>{const a=rnz(1,4)*pick([1,-1]),b=rnz(1,4),T=[
- ()=>({q:`\\lim_{x\\to0}\\frac{\\sin(${a}x)}{${b}x}`,v:a/b,s:`Typ $\\frac00$ → L'Hospital (Zähler und Nenner getrennt ableiten): $\\lim_{x\\to0}\\frac{${a}\\cos(${a}x)}{${b}}=\\frac{${a}}{${b}}$`}),
- ()=>({q:`\\lim_{x\\to0}\\frac{e^{${a}x}-1}{${b}x}`,v:a/b,s:`Typ $\\frac00$ → L'Hospital: $\\lim\\frac{${a}e^{${a}x}}{${b}}=\\frac{${a}}{${b}}$`}),
- ()=>({q:`\\lim_{x\\to0}\\frac{1-\\cos(${a}x)}{x^2}`,v:a*a/2,s:`$\\frac00$ → L'H: $\\frac{${a}\\sin(${a}x)}{2x}$ – wieder $\\frac00$ → L'H: $\\frac{${a*a}\\cos(${a}x)}{2}\\to\\frac{${a*a}}{2}$`}),
- ()=>({q:`\\lim_{x\\to0}\\frac{\\ln(1+${b}x)}{${a}x}`,v:b/a,s:`$\\frac00$ → L'H: $\\frac{\\frac{${b}}{1+${b}x}}{${a}}\\to\\frac{${b}}{${a}}$`}),
- ()=>{const c=rnz(-4,4);return{q:`\\lim_{x\\to${c}}\\frac{x^2-${c*c}}{${lin([1,-c],['x',''])}}`,v:2*c,s:`3. binomische Formel: $\\frac{(${lin([1,-c],['x',''])})(${lin([1,c],['x',''])})}{${lin([1,-c],['x',''])}}=${lin([1,c],['x',''])}\\to${2*c}$ (oder L'H: $\\frac{2x}{1}$)`}},
- ()=>{const k=pick([2,3]);return{q:`\\lim_{x\\to0}\\frac{\\sin(${k}x)-${k}\\sin x}{2e^x-x^2-2x-2}`,v:-(k**3-k)/2,s:`Dreimal $\\frac00$ → dreimal L'Hospital (wie Klausur 1c):<br>$\\frac{${k}\\cos(${k}x)-${k}\\cos x}{2e^x-2x-2}\;\\to\;\\frac{-${k*k}\\sin(${k}x)+${k}\\sin x}{2e^x-2}\;\\to\;\\frac{-${k**3}\\cos(${k}x)+${k}\\cos x}{2e^x}\\to\\frac{${k-k**3}}{2}=${fmt(-(k**3-k)/2)}$`}},
- ()=>({q:`\\lim_{x\\to0^+}x^{${b}x}`,v:1,s:`Typ $0^0$: umschreiben $x^{${b}x}=e^{${b}x\\ln x}$. Es gilt $x\\ln x=\\frac{\\ln x}{1/x}\\overset{L'H}{\\to}\\frac{1/x}{-1/x^2}=-x\\to0$ ⇒ Grenzwert $e^0=1$`}),
- ()=>({q:`\\lim_{x\\to\\infty}\\left(1+\\frac{${a}}{x}\\right)^x`,v:Math.exp(a),s:`Standardgrenzwert $\\left(1+\\frac ax\\right)^x\\to e^a$, also $e^{${a}}\\approx${fmt(Math.exp(a))}$`}),
- ()=>{const c=rnz(1,5),d=rnz(1,5);return{q:`\\lim_{x\\to\\infty}\\frac{${lin([c,ri(-5,5),ri(-5,5)],['x^2','x',''])}}{${lin([d,ri(-5,5),ri(-5,5)],['x^2','x',''])}}`,v:c/d,s:`Gleicher Grad → Quotient der Leitkoeffizienten (durch $x^2$ kürzen): $\\frac{${c}}{${d}}$`}}];
- const g=pick(T)();return{q:`Berechne $\\displaystyle ${g.q}$.`,fields:[{l:'\\text{Grenzwert}',a:g.v}],sol:g.s}},
-
-det2:()=>{const M=[[ri(-5,5),ri(-5,5)],[ri(-5,5),ri(-5,5)]],d=det(M);
- return{q:`Berechne $\\det${Mtex(M)}$.`,fields:[{l:'\\det',a:d}],sol:`Hauptdiagonale minus Nebendiagonale: $${par(M[0][0])}\\cdot${par(M[1][1])}-${par(M[0][1])}\\cdot${par(M[1][0])}=${d}$`}},
-det3:()=>{const M=[0,1,2].map(()=>[ri(-3,3),ri(-3,3),ri(-3,3)]),d=det(M),[a,b,c]=M,p=(x,y,z)=>`${par(x)}\\cdot${par(y)}\\cdot${par(z)}`;
- return{q:`Berechne $\\det${Mtex(M)}$.`,fields:[{l:'\\det',a:d}],sol:`Regel von Sarrus (erste zwei Spalten rechts daneben schreiben):<br>$${p(a[0],b[1],c[2])}+${p(a[1],b[2],c[0])}+${p(a[2],b[0],c[1])}$<br>$-${p(a[2],b[1],c[0])}-${p(a[0],b[2],c[1])}-${p(a[1],b[0],c[2])}=${d}$`}},
-det4:()=>{const M=[0,1,2,3].map(()=>[ri(-3,3),ri(-3,3),ri(-3,3),ri(-3,3)]),r=ri(0,3),c=ri(0,3);M[r]=M[r].map((_,j)=>j===c?rnz(-3,3):0);
- const m=M.filter((_,i)=>i!==r).map(row=>row.filter((_,j)=>j!==c)),s=(r+c)%2?-1:1,d=det(M);
- return{q:`Berechne $\\det${Mtex(M)}$. <span class="mut">Tipp: Zeile mit vielen Nullen suchen.</span>`,fields:[{l:'\\det',a:d}],
- sol:`Laplace-Entwicklung nach Zeile ${r+1} (nur ein Eintrag $\\neq0$). Vorzeichen $(-1)^{${r+1}+${c+1}}=${s}$:<br>$\\det A=${s<0?'-':''}${par(M[r][c])}\\cdot\\det${Mtex(m)}=${s<0?'-':''}${par(M[r][c])}\\cdot${par(det(m))}=${d}$<br><span class="mut">Die 3×3-Determinante mit Sarrus oder nochmal entwickeln.</span>`}},
-matmul:()=>{const A=[0,1].map(()=>[ri(-3,3),ri(-3,3),ri(-3,3)]),B=[0,1,2].map(()=>[ri(-3,3),ri(-3,3)]),C=A.map(r=>[0,1].map(j=>r.reduce((s,x,k)=>s+x*B[k][j],0)));
- return{q:`Berechne $A\\cdot B$ mit $A=${Mtex(A)}$ und $B=${Mtex(B)}$.`,fields:[[0,0],[0,1],[1,0],[1,1]].map(([i,j])=>({l:`c_{${i+1}${j+1}}`,a:C[i][j]})),
- sol:`(2×3)·(3×2) = 2×2. Eintrag $c_{ij}$ = Zeile $i$ von A „mal“ Spalte $j$ von B:<br>$c_{11}=${A[0].map((x,k)=>par(x)+'\\cdot'+par(B[k][0])).join('+')}=${C[0][0]}$<br>$A\\cdot B=${Mtex(C)}$`}},
-matform:()=>{const [m,n,q]=shuffle([1,2,3,4]).slice(0,3),ok=Math.random()<.6,p=ok?n:pick([1,2,3,4].filter(x=>x!==n));
- return{q:`$A$ ist eine $${m}\\times${n}$-Matrix, $B$ eine $${p}\\times${q}$-Matrix. Welches Format hat $A\\cdot B$?`,choices:['nicht definiert',`$${m}\\times${q}$`,`$${q}\\times${m}$`,`$${n}\\times${p}$`],correct:ok?1:0,
- sol:`$A\\cdot B$ geht nur, wenn <b>Spaltenzahl von A = Zeilenzahl von B</b>: ${n} ${ok?'=':'≠'} ${p}. ${ok?`Ergebnis: $${m}\\times${q}$.`:'→ nicht definiert.'}<br>$\\det$ gibt es nur für quadratische Matrizen (Klausur 3c: $A\\cdot B$ ist 2×3 ⇒ $\\det(AB)$ existiert nicht).`}},
-matpar:()=>{const k=ri(1,4),a=pick([1,k,k*k].filter(x=>(k*k)%x===0)),b=k*k/a;
- return{q:`Für welche Werte von $p$ ist das LGS $${Mtex([['p',a],[b,'p']])}\\vec x=\\vec b$ <b>nicht</b> eindeutig lösbar? Gib beide Werte an (kleineren zuerst).`,fields:[{l:'p_1',a:-k},{l:'p_2',a:k}],
- sol:`Nicht eindeutig ⇔ $\\det A=0$: $p\\cdot p-${a}\\cdot${b}=p^2-${k*k}=0$ ⇒ $p=\\pm${k}$.<br>Für diese $p$ ist das LGS entweder unlösbar oder hat unendlich viele Lösungen – das entscheidet der Gauß mit konkretem $\\vec b$ (wie Klausur 3d).`}},
-
-asin:()=>{const [a,b]=pick([[[2,'2'],[Math.sqrt(3),'\\sqrt3']],[[1,'1'],[1,'']],[[3,'3'],[4,'4']],[[1,''],[Math.sqrt(3),'\\sqrt3']],[[-1,'-'],[1,'']],[[4,'4'],[-3,'-3']],[[-3,'-3'],[-4,'-4']],[[Math.sqrt(3),'\\sqrt3'],[-1,'-']]]);
- const A=Math.hypot(a[0],b[0]),phi=Math.atan2(b[0],a[0]);
- return{q:`Stelle $${a[1]}\\sin x${b[0]<0?' - ':' + '}${b[1].replace('-','')}\\cos x$ in der Form $A\\sin(x+\\varphi)$ dar (φ im Bogenmaß).`,fields:[{l:'A',a:A},{l:'\\varphi',a:phi,mod:2*Math.PI}],
- sol:`Additionstheorem: $A\\sin(x+\\varphi)=A\\cos\\varphi\\,\\sin x+A\\sin\\varphi\\,\\cos x$ ⇒ $A\\cos\\varphi=${fmt(a[0])},\\ A\\sin\\varphi=${fmt(b[0])}$<br>$A=\\sqrt{${fmt(a[0]**2)}+${fmt(b[0]**2)}}\\approx${fmt(A)}$, $\\tan\\varphi=\\frac{${fmt(b[0])}}{${fmt(a[0])}}$${a[0]<0?' (+π, da $A\\cos\\varphi<0$)':''} ⇒ $\\varphi\\approx${fmt(phi)}$`}},
-asym:()=>{const k=rnz(-3,3);let h,z,v;do{[h,z,v]=[ri(-4,4),ri(-4,4),ri(-4,4)]}while(h===z||h===v||z===v);
- const f=(e)=>`(${lin([1,-e],['x',''])})`;
- return{q:`Gegeben $f(x)=\\dfrac{${k===1?'':k===-1?'-':k}${f(h)}${f(z)}}{${f(h)}${f(v)}}$. Bestimme die Polstelle (senkrechte Asymptote), die hebbare Lücke und die waagerechte Asymptote.`,fields:[{l:'x_{\\text{Pol}}',a:v},{l:'x_{\\text{Lücke}}',a:h},{l:'y_{\\text{Asym}}',a:k}],
- sol:`Erst kürzen: $f(x)=\\frac{${k}${f(z)}}{${f(v)}}$ für $x\\neq${h}$.<br>Gekürzter Faktor → <b>Lücke</b> bei $x=${h}$. Verbleibende Nenner-Nullstelle → <b>Pol</b> $x=${v}$.<br>Zählergrad = Nennergrad ⇒ waagerechte Asymptote $y=\\frac{${k}}{1}=${k}$ (wie Klausur 4c).`}},
-trigG:()=>{const a=pick([1,2,3,-1,-2,-3]),T=pick([1,2,4,0.5]),d=pick([-1,0,0,1]),b=2*Math.PI/T,Y=Math.abs(a)+Math.abs(d)+.6;
- return{q:`Bestimme $a$, die Periode $T$ und $d$ von $f(x)=a\\sin(bx)+d$ aus dem Graphen:<br>${plot(x=>a*Math.sin(b*x)+d,{x0:-2,x1:T>=2?8:4,y0:-Y,y1:Y})}`,fields:[{l:'a',a},{l:'T',a:T},{l:'d',a:d}],
- sol:`Mittellinie $y=${d}$ ⇒ $d=${d}$. Abstand Mittellinie–Hochpunkt = $|a|=${Math.abs(a)}$; bei $x=0$ geht es ${a>0?'nach oben ⇒ $a>0$':'nach unten ⇒ $a<0$'}. Eine volle Schwingung dauert $T=${fmt(T)}$ ⇒ $b=\\frac{2\\pi}{T}=${fmt(b)}$.<br>$f(x)=${a}\\sin(${fmt(b)}x)${d?(d>0?'+':'')+d:''}$ (Klausur 4a: $y=-2\\sin(2\\pi x)$)`}},
-ratG:()=>{let z1,z2,p1,p2;do{[z1,z2,p1,p2]=shuffle([-3,-2,-1,0,1,2,3]).slice(0,4)}while(0);
- const F=(e)=>e?`(${lin([1,-e],['x',''])})`:'x',mk=(a,b,c,d)=>`$\\dfrac{${F(a)}${F(b)}^2}{${F(c)}${F(d)}^2}$`;
- const opts=[[z1,z2,p1,p2],[z2,z1,p1,p2],[z1,z2,p2,p1],[p1,p2,z1,z2]],order=shuffle([0,1,2,3]);
- return{q:`Welcher Term gehört zum Graphen?<br>${plot(x=>(x-z1)*(x-z2)**2/((x-p1)*(x-p2)**2),{x0:-4,x1:4,y0:-4,y1:4,va:[p1,p2],ha:[1]})}<span class="mut">Gestrichelt: Asymptoten.</span>`,choices:order.map(i=>mk(...opts[i])),correct:order.indexOf(0),
- sol:`Ablesen: Nullstelle mit Vorzeichenwechsel bei $x=${z1}$ (einfach), Berührpunkt bei $x=${z2}$ (doppelt). Pol mit Vorzeichenwechsel bei $x=${p1}$ (einfach), ohne VZW bei $x=${p2}$ (doppelt). Grad Zähler = Grad Nenner ⇒ waagerechte Asymptote $y=1$.<br>⇒ ${mk(z1,z2,p1,p2)} (wie Klausur 4b)`}},
-
 pyramide:()=>{let A,B,C,S,sp;do{A=rv(3);B=rv(3);C=rv(3);S=rv(4);sp=dot(cross(sub(B,A),sub(C,A)),sub(S,A))}while(!sp);const n=cross(sub(B,A),sub(C,A));
  return{q:`Eine Pyramide hat die Grundfläche $${Pt('A',A)},\;${Pt('B',B)},\;${Pt('C',C)}$ und die Spitze $${Pt('S',S)}$. Berechne ihr Volumen.`,fields:[{l:'V',a:Math.abs(sp)/6}],
  sol:`Spatprodukt: $V=\\frac16\\left|(\\vec{AB}\\times\\vec{AC})\\cdot\\vec{AS}\\right|$<br>$\\vec{AB}\\times\\vec{AC}=${V(sub(B,A))}\\times${V(sub(C,A))}=${V(n)}$, $\\cdot\\,${V(sub(S,A))}=${sp}$ ⇒ $V=\\frac{${Math.abs(sp)}}{6}\\approx${fmt(Math.abs(sp)/6)}$ (wie Klausur 2b)`}},
@@ -355,55 +285,25 @@ const TOPICS=[
 <h3>Restsatz</h3>Setzt man $x=x_0$ ein, verschwindet $(x_0-x_0)q(x_0)$ ⇒ $\\boxed{r=p(x_0)}$.
 <h3>Teilbarkeit</h3>$p(x)$ ist durch $(x-x_0)$ teilbar $\\iff p(x_0)=0$ ($x_0$ ist Nullstelle).
 <h3>Horner-Schema</h3>Koeffizienten hinschreiben, ersten runterholen, mal $x_0$, zur nächsten Spalte addieren, … letzte Zahl = Rest.`},
- {id:'abl',emo:'📈',pk:1,name:'Ableitungen',gens:['abl'],theory:`
-<h3>Regeln</h3>Produkt: $(uv)'=u'v+uv'$ · Quotient: $\\left(\\frac uv\\right)'=\\frac{u'v-uv'}{v^2}$ · <b>Kette</b>: $f(g(x))'=f'(g(x))\\cdot g'(x)$ („außen ableiten, innen nachdifferenzieren“)
-<h3>Grundableitungen</h3>$(x^n)'=nx^{n-1}$, $(\\sqrt x)'=\\frac{1}{2\\sqrt x}$, $(\\sin x)'=\\cos x$, $(\\cos x)'=-\\sin x$, $(e^x)'=e^x$, $(\\ln x)'=\\frac1x$
-<h3>Klausur 1a</h3>$\\left(\\cos(2\\sqrt{3x-2})\\right)'=-\\sin(2\\sqrt{3x-2})\\cdot\\frac{2}{2\\sqrt{3x-2}}\\cdot3=\\frac{-3\\sin(2\\sqrt{3x-2})}{\\sqrt{3x-2}}$`},
- {id:'lim',emo:'🔭',pk:1,name:'Grenzwerte & L’Hospital',gens:['lim'],theory:`
-<h3>Regel von L’Hospital</h3>Bei $\\frac00$ oder $\\frac\\infty\\infty$: $\\lim\\frac{f}{g}=\\lim\\frac{f'}{g'}$ – Zähler und Nenner <b>getrennt</b> ableiten (keine Quotientenregel!). Ggf. mehrmals.
-<h3>Andere Typen umformen</h3>$0\\cdot\\infty$ → als Bruch schreiben. $0^0$, $1^\\infty$ → $f^g=e^{g\\ln f}$, z.B. $x^{2x}=e^{2x\\ln x}\\to e^0=1$.
-<h3>Merken</h3>$\\frac{\\sin x}{x}\\to1$, $\\left(1+\\frac ax\\right)^x\\to e^a$, $x\\ln x\\to0$; gebrochenrational für $x\\to\\infty$: höchste Potenzen vergleichen.`},
- {id:'mat',emo:'🔢',pk:1,name:'Matrizen & Determinanten',gens:['det2','det3','det4','matmul','matform','matpar'],theory:`
-<h3>Produkt</h3>$(m\\times n)\\cdot(n\\times q)=m\\times q$; Eintrag $c_{ij}$ = Zeile $i$ · Spalte $j$. Nicht kommutativ!
-<h3>Determinante</h3>$2\\times2$: $ad-bc$ · $3\\times3$: Sarrus · größer: <b>Laplace</b> – nach Zeile/Spalte mit vielen Nullen entwickeln, Vorzeichen-Schachbrett $\\begin{smallmatrix}+&-&+\\\\-&+&-\\\\+&-&+\\end{smallmatrix}$. $\\det(AB)=\\det A\\cdot\\det B$, nur für quadratische Matrizen.
-<h3>LGS & Determinante</h3>$\\det A\\neq0$ ⇔ eindeutig lösbar. $\\det A=0$ → keine oder unendlich viele Lösungen (mit Gauß prüfen). Parameter-LGS: $\\det A$ als Funktion von $p$ gleich 0 setzen, Kandidaten einzeln einsetzen.
-<h3>$A\\vec x=\\lambda\\vec x$</h3>⇔ $(A-\\lambda E)\\vec x=\\vec0$. Ist $\\det(A-\\lambda E)\\neq0$, gibt es nur $\\vec x=\\vec0$.`},
- {id:'fkt',emo:'〰️',pk:1,name:'Funktionen & Asymptoten',gens:['asym','trigG','ratG','asin'],theory:`
-<h3>Gebrochenrationale Funktionen</h3>Erst <b>kürzen</b>! Weggekürzte Nennernullstelle = hebbare <b>Lücke</b>, verbleibende = <b>Pol</b> (senkrechte Asymptote).<br>Einfache Null-/Polstelle → Vorzeichenwechsel, doppelte → kein VZW (berührt).<br>Waagerecht: Zählergrad &lt; Nennergrad → $y=0$; gleich → $y=\\frac{\\text{Leitkoeff. Z}}{\\text{Leitkoeff. N}}$; größer → keine (schräge: Polynomdivision).
-<h3>Trigonometrische Funktionen</h3>$f(x)=a\\sin(b(x-c))+d$: Amplitude $|a|$, Periode $T=\\frac{2\\pi}{b}$, Verschiebung $c$ (x) und $d$ (y).
-<h3>$a\\sin x+b\\cos x=A\\sin(x+\\varphi)$</h3>$A=\\sqrt{a^2+b^2}$, $\\tan\\varphi=\\frac ba$ (Quadrant beachten). Klausur 4d: $2\\sin x+\\sqrt3\\cos x=\\sqrt7\\sin(x+0{,}714)$`},
 ];
 
 // ---------- Probeklausur (HM1, 2014, Wiederholungsklausur) ----------
 const PK=[
- {t:'Aufgabe 1: Differenzialrechnung',topic:'abl',items:[
-  ['Bilde die erste Ableitung von $f(x)=\\cos(2\\sqrt{3x-2})$.','Kettenregel (zweimal): außen $\\cos\\to-\\sin$, Mitte $2\\sqrt{u}\\to\\frac{2}{2\\sqrt u}$, innen $3x-2\\to3$:$$f\'(x)=-\\sin(2\\sqrt{3x-2})\\cdot\\frac{2}{2\\sqrt{3x-2}}\\cdot3=-\\frac{3\\sin(2\\sqrt{3x-2})}{\\sqrt{3x-2}}$$'],
-  ['Bilde die erste Ableitung von $g(x)=\\sin(x)-(2x+4)\\cos(x)$.','Produktregel beim zweiten Teil: $\\left((2x+4)\\cos x\\right)\'=2\\cos x-(2x+4)\\sin x$$$g\'(x)=\\cos x-2\\cos x+(2x+4)\\sin x=(2x+4)\\sin x-\\cos x$$'],
-  ['Berechne $\\displaystyle\\lim_{x\\to0}\\frac{\\sin(2x)-2\\sin(x)}{2e^x-x^2-2x-2}$.','Typ $\\frac00$ → L\'Hospital, dreimal:$$\\frac{2\\cos2x-2\\cos x}{2e^x-2x-2}\;\\overset{0/0}{\\to}\;\\frac{-4\\sin2x+2\\sin x}{2e^x-2}\;\\overset{0/0}{\\to}\;\\frac{-8\\cos2x+2\\cos x}{2e^x}\\to\\frac{-6}{2}=-3$$'],
-  ['Berechne $\\displaystyle\\lim_{x\\to0}x^{2x}$.','Typ $0^0$: $x^{2x}=e^{2x\\ln x}$. Mit L\'Hospital: $x\\ln x=\\frac{\\ln x}{1/x}\\to\\frac{1/x}{-1/x^2}=-x\\to0$. Also $\\lim=e^0=1$.']]},
  {t:'Aufgabe 2: Vektoren',topic:'ebe',items:[
   ['Abstand von $P(1|-1|0)$ zur Ebene $E:\;x_1-8x_2+4x_3=0$.','HNF: $|\\vec n|=\\sqrt{1+64+16}=9$.$$d=\\frac{|1-8\\cdot(-1)+4\\cdot0-0|}{9}=\\frac99=1$$'],
   ['Pyramide mit Grundfläche $A(1|1|0),B(2|3|0),C(3|2|1)$ und Spitze $S(4|4|2)$: Volumen?','$\\vec{AB}=\\begin{pmatrix}1\\\\2\\\\0\\end{pmatrix},\\vec{AC}=\\begin{pmatrix}2\\\\1\\\\1\\end{pmatrix},\\vec{AS}=\\begin{pmatrix}3\\\\3\\\\2\\end{pmatrix}$, $\\vec{AB}\\times\\vec{AC}=\\begin{pmatrix}2\\\\-1\\\\-3\\end{pmatrix}$, $\\cdot\\vec{AS}=6-3-6=-3$$$V=\\tfrac16|-3|=\\tfrac12$$'],
   ['Gerade $g$ durch $A(1|1|3)$, $B(7|5|3)$; Parallele durch $C(1|2|3)$; in welcher Ebene liegen A, B, C?','$g:\\vec x=\\begin{pmatrix}1\\\\1\\\\3\\end{pmatrix}+t\\begin{pmatrix}6\\\\4\\\\0\\end{pmatrix}$, Parallele $h:\\vec x=\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}+t\\begin{pmatrix}6\\\\4\\\\0\\end{pmatrix}$.<br>Alle drei Punkte haben $x_3=3$ ⇒ Ebene $E:\;x_3=3$.'],
   ['Damm (parallel zur $x_1$-Achse), $A(0|-6|0)$, $D(0|-4|3)$: Koordinatengleichung der linken Böschung.','Spannvektoren $\\vec{AD}=\\begin{pmatrix}0\\\\2\\\\3\\end{pmatrix}$ und $\\vec e_1=\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$: $\\vec n=\\vec{AD}\\times\\vec e_1=\\begin{pmatrix}0\\\\3\\\\-2\\end{pmatrix}$. Mit A: $d=3\\cdot(-6)=-18$$$E:\;3x_2-2x_3=-18$$']]},
- {t:'Aufgabe 3: Matrizen und LGS',topic:'mat',items:[
-  ['$\\det\\begin{pmatrix}1&3&2&-2\\\\0&2&0&0\\\\0&1&2&0\\\\2&2&3&-6\\end{pmatrix}$','Nach Zeile 2 entwickeln (nur die 2 an Position (2,2), Vorzeichen +):$$2\\cdot\\det\\begin{pmatrix}1&2&-2\\\\0&2&0\\\\2&3&-6\\end{pmatrix}=2\\cdot2\\cdot\\det\\begin{pmatrix}1&-2\\\\2&-6\\end{pmatrix}=4\\cdot(-6+4)=-8$$'],
-  ['Löse $A\\vec x=\\vec b$ mit $A=\\begin{pmatrix}0&2&-2&4\\\\0&0&1&0\\\\0&0&-2&1\\end{pmatrix}$, $\\vec b=\\begin{pmatrix}5\\\\0\\\\4\\end{pmatrix}$.','Zeile 2: $x_3=0$. Zeile 3: $-2\\cdot0+x_4=4\\Rightarrow x_4=4$. Zeile 1: $2x_2-0+16=5\\Rightarrow x_2=-\\frac{11}{2}$. $x_1$ kommt nicht vor ⇒ frei:$$L=\\left\\{\\left(t\\,\\middle|\\,-\\tfrac{11}{2}\\,\\middle|\\,0\\,\\middle|\\,4\\right)\;\\middle|\;t\\in\\mathbb R\\right\\}$$<span class="mut">(In der handschriftlichen Lösung steht fälschlich $5\\frac12$ – $2x_2=5-16=-11$.)</span>'],
-  ['$A=\\begin{pmatrix}2&1&1\\\\3&0&1\\end{pmatrix}$, $B=\\begin{pmatrix}1&4&7\\\\2&5&8\\\\3&6&9\\end{pmatrix}$: $A\\cdot B$ und $\\det(A\\cdot B)$?','$(2\\times3)\\cdot(3\\times3)=2\\times3$:$$A\\cdot B=\\begin{pmatrix}7&19&31\\\\6&18&30\\end{pmatrix}$$$\\det(AB)$ existiert <b>nicht</b>, da $AB$ nicht quadratisch ist.'],
-  ['Für welche $p$ ist $\\begin{pmatrix}1&1&p\\\\1&p&1\\\\p&1&1\\end{pmatrix}\\vec x=\\begin{pmatrix}1\\\\p\\\\p^2\\end{pmatrix}$ mehrdeutig lösbar? Lösungen? ($x^3-3x+2=(x+2)(x-1)^2$)','Sarrus: $\\det A=p+p+p-p^3-1-1=-(p^3-3p+2)=-(p+2)(p-1)^2$ ⇒ Kandidaten $p=-2$, $p=1$.<br>$p=1$: alle Zeilen $x_1+x_2+x_3=1$ ⇒ unendlich viele Lösungen $\\vec x=\\begin{pmatrix}1-r-s\\\\r\\\\s\\end{pmatrix}$.<br>$p=-2$: Gauß ergibt einen Widerspruch ⇒ keine Lösung.<br>⇒ <b>Mehrdeutig nur für $p=1$.</b>']]},
- {t:'Aufgabe 4: Funktionen',topic:'fkt',items:[
-  ['Funktionsterm zum Schaubild:<br>'+plot(x=>-2*Math.sin(2*Math.PI*x),{x0:-6,x1:6,y0:-2.6,y1:2.6}),'Amplitude 2, bei $x=0$ fallend ⇒ $a=-2$. Periode $T=1$ ⇒ $b=2\\pi$. Keine Verschiebung.$$y=-2\\sin(2\\pi x)$$'],
-  ['Funktionsterm der gebrochenrationalen Funktion:<br>'+plot(x=>(x+1)*(x-1)**2/((x+2)*(x-2)**2),{x0:-4,x1:4,y0:-1.5,y1:3,ys:.5,va:[-2,2],ha:[1]}),'Nullstellen: $x=-1$ (VZW, einfach), $x=1$ (berührt, doppelt). Pole: $x=-2$ (VZW, einfach), $x=2$ (kein VZW, doppelt). Waagerechte Asymptote $y=1$.$$y=\\frac{(x+1)(x-1)^2}{(x+2)(x-2)^2}$$Probe: $f(0)=\\frac{1}{8}$ ✓'],
-  ['Alle Asymptoten von $f(x)=\\dfrac{2x^2\\left((x+2)(x-3)\\right)^2}{x^2(x+2)^3(x-3)}$.','Kürzen: $f(x)=\\frac{2(x-3)}{x+2}$ für $x\\neq0,\\,3,\\,-2$.<br>Senkrechte Asymptote $x=-2$, waagerechte Asymptote $y=2$. Bei $x=0$ und $x=3$ nur hebbare Lücken.'],
-  ['Stelle $2\\sin(x)+\\sqrt3\\cos(x)$ als $A\\sin(x+\\varphi)$ dar.','$A\\cos\\varphi=2$, $A\\sin\\varphi=\\sqrt3$ ⇒ $A=\\sqrt{4+3}=\\sqrt7$, $\\varphi=\\arctan\\frac{\\sqrt3}{2}\\approx0{,}714$$$\\sqrt7\\,\\sin(x+0{,}714)$$']]},
+ {t:'Aufgabe 3b: LGS',topic:'lgs',items:[
+  ['Löse $A\\vec x=\\vec b$ mit $A=\\begin{pmatrix}0&2&-2&4\\\\0&0&1&0\\\\0&0&-2&1\\end{pmatrix}$, $\\vec b=\\begin{pmatrix}5\\\\0\\\\4\\end{pmatrix}$.','Zeile 2: $x_3=0$. Zeile 3: $-2\\cdot0+x_4=4\\Rightarrow x_4=4$. Zeile 1: $2x_2-0+16=5\\Rightarrow x_2=-\\frac{11}{2}$. $x_1$ kommt nicht vor ⇒ frei:$$L=\\left\\{\\left(t\\,\\middle|\\,-\\tfrac{11}{2}\\,\\middle|\\,0\\,\\middle|\\,4\\right)\;\\middle|\;t\\in\\mathbb R\\right\\}$$<span class="mut">(In der handschriftlichen Lösung steht fälschlich $5\\frac12$ – $2x_2=5-16=-11$.)</span>']]},
  {t:'Aufgabe 5: Komplexe Zahlen',topic:'pol',items:[
   ['$z=4\\sqrt2-4i\\sqrt2$ in Polarkoordinaten.','$r=\\sqrt{32+32}=8$, $\\varphi=\\arctan(-1)=-\\frac\\pi4$ (Realteil $>0$, also keine Korrektur) ⇒ $z=8e^{-i\\pi/4}$'],
   ['Alle $z$ mit $z^3=4\\sqrt2-4i\\sqrt2$.','$z_k=\\sqrt[3]8\\,e^{i\\left(-\\frac{\\pi}{12}+\\frac{2k\\pi}{3}\\right)}$, $k=0,1,2$:$$z_0=2e^{-i\\pi/12},\\quad z_1=2e^{i\\,7\\pi/12},\\quad z_2=2e^{i\\,15\\pi/12}=2e^{i\\,5\\pi/4}=-\\sqrt2-i\\sqrt2$$'+rootsSvg(2,[-15,105,225])],
   ['$\\dfrac{1}{4\\sqrt2-4i\\sqrt2}$ in der Form $a+ib$.','Mit dem Konjugierten erweitern, Nenner $=|z|^2=64$:$$\\frac{4\\sqrt2+4i\\sqrt2}{64}=\\frac{\\sqrt2}{16}+i\\frac{\\sqrt2}{16}$$'],
-  ['Löse $\\begin{pmatrix}i&2\\\\2&i\\end{pmatrix}\\vec x=\\lambda\\vec x$ für $\\lambda=-5$.','Umformen: $(A+5E)\\vec x=\\vec0$ mit $\\begin{pmatrix}i+5&2\\\\2&i+5\\end{pmatrix}$. $\\det=(5+i)^2-4=24+10i-4=20+10i\\neq0$ ⇒ nur die triviale Lösung $\\vec x=\\vec 0$.']]}];
-function klausur(){cur=null;const P=S.pk||{};let html=PK.map((a,ai)=>`<div class="card" style="margin-bottom:1rem"><h3 style="margin-top:0">${a.t} <span class="mut">(20 P)</span></h3>${a.items.map(([q,s],i)=>{const k=ai+'-'+i;return`<div class="pkq"><b>${'abcd'[i]})</b> ${q}<details><summary>Lösung zeigen</summary><div class="sol">${s}</div></details><div class="row mut">Selbstbewertung: ${[[5,'✓ richtig'],[2.5,'½ halb'],[0,'✗ falsch']].map(([v,l])=>`<button class="sec pkb${P[k]===v?' sel':''}" onclick="pkRate('${k}',${v})">${l}</button>`).join('')}</div></div>`}).join('')}<div class="row"><button class="sec" onclick="start('${a.topic}')">Ähnliche Aufgaben üben</button></div></div>`).join('');
+  ['Löse $\\begin{pmatrix}i&2\\\\2&i\\end{pmatrix}\\vec x=\\lambda\\vec x$ für $\\lambda=-5$.','Ausgeschrieben: $ix_1+2x_2=-5x_1$ und $2x_1+ix_2=-5x_2$, also$$(5+i)x_1+2x_2=0,\\qquad 2x_1+(5+i)x_2=0$$Aus I: $x_2=-\\frac{5+i}{2}x_1$. In II: $\\left(2-\\frac{(5+i)^2}{2}\\right)x_1=\\frac{4-(24+10i)}{2}x_1=(-10-5i)\\,x_1=0$.<br>Da $-10-5i\\neq0$: $x_1=0$ und damit $x_2=0$ ⇒ nur die triviale Lösung $\\vec x=\\vec0$.']]}];
+function klausur(){cur=null;const P=S.pk||{};let html=PK.map((a,ai)=>`<div class="card" style="margin-bottom:1rem"><h3 style="margin-top:0">${a.t} <span class="mut">(${a.items.length*5} P)</span></h3>${a.items.map(([q,s],i)=>{const k=ai+'-'+i;return`<div class="pkq"><b>${'abcd'[i]})</b> ${q}<details><summary>Lösung zeigen</summary><div class="sol">${s}</div></details><div class="row mut">Selbstbewertung: ${[[5,'✓ richtig'],[2.5,'½ halb'],[0,'✗ falsch']].map(([v,l])=>`<button class="sec pkb${P[k]===v?' sel':''}" onclick="pkRate('${k}',${v})">${l}</button>`).join('')}</div></div>`}).join('')}<div class="row"><button class="sec" onclick="start('${a.topic}')">Ähnliche Aufgaben üben</button></div></div>`).join('');
  const pts=Object.values(P).reduce((x,y)=>x+y,0);
- show(`<div class="card" style="margin-bottom:1rem"><h2 style="margin-top:0">📝 Probeklausur HM1 (2014)</h2>Erst selbst auf Papier rechnen, dann Lösung aufklappen und ehrlich bewerten. Teile, die ihr nicht behandelt habt, einfach überspringen.<p><b>Punkte: ${pts} / 100</b> <button class="sec" onclick="S.pk={};save();klausur()">zurücksetzen</button></p><span class="mut">Hilfsmittel in der echten Klausur: Papula-Formelsammlung, nicht programmierbarer Taschenrechner, 4 handgeschriebene DIN-A4-Blätter.</span></div>${html}<div class="row"><button onclick="home()">Zurück</button></div>`)}
+ show(`<div class="card" style="margin-bottom:1rem"><h2 style="margin-top:0">📝 Probeklausur HM1 (2014)</h2>Erst selbst auf Papier rechnen, dann Lösung aufklappen und ehrlich bewerten. Nur die Aufgaben zu euren Themen (Vektoren, LGS, komplexe Zahlen) – Differenzialrechnung, Matrizen und Funktionen sind weggelassen.<p><b>Punkte: ${pts} / ${PK.reduce((n,a)=>n+a.items.length*5,0)}</b> <button class="sec" onclick="S.pk={};save();klausur()">zurücksetzen</button></p><span class="mut">Hilfsmittel in der echten Klausur: Papula-Formelsammlung, nicht programmierbarer Taschenrechner, 4 handgeschriebene DIN-A4-Blätter.</span></div>${html}<div class="row"><button onclick="home()">Zurück</button></div>`)}
 function pkRate(k,v){S.pk=S.pk||{};S.pk[k]=v;save();const y=scrollY;klausur();scrollTo(0,y)}
 
 // ---------- Zustand ----------
@@ -418,8 +318,8 @@ function show(html){const a=$('app');a.innerHTML=html;tex(a);hud();scrollTo(0,0)
 
 function home(){cur=null;show(`<p>Wähle ein Thema – lies den <b>Spickzettel</b> und sammle XP beim <b>Üben</b>. Für ⭐ brauchst du 5 / 15 / 30 richtige Antworten.</p>
 <div class="card" style="margin-bottom:1rem;background:linear-gradient(135deg,#6c4cf5,#a34cf5);color:#fff"><h3 style="margin:.2rem 0">👾 Boss-Kampf</h3>10 gemischte Aufgaben, 3 Leben. Rekord: <b>${S.boss}</b><div class="row"><button class="sec" onclick="start(null)">Kampf starten</button></div></div>
-<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">📝 Probeklausur HM1</h3>Alle 20 Teilaufgaben mit Lösungsweg und Selbstbewertung. Stand: <b>${Object.values(S.pk||{}).reduce((x,y)=>x+y,0)} / 100 P</b><div class="row"><button onclick="klausur()">Zur Probeklausur</button></div></div>
-<div class="grid">${TOPICS.map(t=>{const st=S.t[t.id]||{ok:0};return`<div class="card topic"><div class="emo">${t.emo}</div><h3>${t.name}</h3>${t.pk?'<span class="tag">neu aus der Probeklausur</span>':''}<div class="stars" aria-label="${st.ok} richtig">${stars(st.ok)}</div><div class="mut">${st.ok} richtig gelöst</div><div class="row"><button onclick="start('${t.id}')">Üben</button><button class="sec" onclick="theory('${t.id}')">Spickzettel</button></div></div>`}).join('')}</div>
+<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">📝 Probeklausur HM1</h3>Die Aufgaben zu euren Themen mit Lösungsweg und Selbstbewertung. Stand: <b>${Object.values(S.pk||{}).reduce((x,y)=>x+y,0)} P</b><div class="row"><button onclick="klausur()">Zur Probeklausur</button></div></div>
+<div class="grid">${TOPICS.map(t=>{const st=S.t[t.id]||{ok:0};return`<div class="card topic"><div class="emo">${t.emo}</div><h3>${t.name}</h3><div class="stars" aria-label="${st.ok} richtig">${stars(st.ok)}</div><div class="mut">${st.ok} richtig gelöst</div><div class="row"><button onclick="start('${t.id}')">Üben</button><button class="sec" onclick="theory('${t.id}')">Spickzettel</button></div></div>`}).join('')}</div>
 <p class="mut">Eingaben: Dezimalzahlen mit Komma oder Punkt, Brüche (3/4), Wurzeln (sqrt(2) oder √2), π als pi.</p>`)}
 function theory(id){const t=TOPICS.find(x=>x.id===id);show(`<div class="card theory"><div class="tag">${t.emo} Spickzettel</div><h2>${t.name}</h2>${t.theory}<div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="home()">Zurück</button></div></div>`)}
 
