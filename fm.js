@@ -1,5 +1,5 @@
 // ===== Facility Management: FM1 Grundlagen Teil 1–3 (TFM 2026) =====
-// Nutzt mcq/mc/QB aus bwl.js.
+// nutzt de, tn, mc, mcq, QB, G, SUBJ aus index.html
 
 // Zuordnungsaufgabe: {Kategorie:[Beispiele]} → Beispiel ziehen, Kategorie wählen
 function cls(map,q,sol){const ks=Object.keys(map),k=pick(ks),it=pick(map[k]);return mc(q(it),k,ks.filter(x=>x!==k),sol?sol(k,it):'')}
@@ -214,3 +214,7 @@ Pflichten: FRM Organisationspflichten · FPM rechtskonforme Delegation · FOM Be
 <h3>DIN 32736</h3><b>A Technische FS (10):</b> ${DIN32736['A – Technische Facility Services'].join(', ')}.<br><b>B Infrastrukturelle FS (19):</b> ${DIN32736['B – Infrastrukturelle Facility Services'].join(', ')}.<br><b>C Kaufmännische FS (7):</b> ${DIN32736['C – Kaufmännische Facility Services'].join(', ')}.
 <h3>DIN EN 15221</h3>${Object.entries(DIN15221).map(([k,v])=>`<b>${k}:</b> ${v.join(' · ')}`).join('<br>')}`},
 ];
+
+SUBJ.fm={emo:'🏢',name:'Facility Management',short:'FM',desc:'FM1 Grundlagen: Definitionen, Berufsbild, FM vs. GM, Leistungs- & Funktionsmodell, DIN 32736 …',topics:()=>FM_TOPICS,
+  card:`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🎯 Die Modelle aus FM1</h3>Die Kernmodelle der Grundlagen: <b>Leistungsmodell</b> und <b>Funktionsmodell</b> (RealFM), <b>Abgrenzung FM – GM</b>, <b>Phasen I–III</b> (GEFMA 650-2) und die <b>Servicegliederung</b> nach DIN 32736 / DIN EN 15221.<div class="row"><button onclick="start('f_lm')">Leistungsmodell</button><button onclick="start('f_fun')">Funktionsmodell</button><button onclick="start('f_gm')">FM vs. GM</button><button onclick="start('f_din')">DIN 32736</button></div></div>`,
+  hint:'Alle FM-Aufgaben sind Auswahlfragen – die Zuordnungsaufgaben werden bei jedem Durchgang neu gemischt.'};

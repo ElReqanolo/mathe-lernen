@@ -1,0 +1,11 @@
+{
+  "name": "lern-quest",
+  "private": true,
+  "description": "Spielerische Lernseite (läuft ohne Build direkt im Browser). Nur der Selbsttest braucht Node.",
+  "scripts": {
+    "test": "node selftest.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

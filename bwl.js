@@ -1,20 +1,8 @@
 // ===== BWL: nur prüfungsrelevante Inhalte (ABWL I + ABWL II Management) =====
-const de=(x,d=2)=>(Math.round(x*10**d)/10**d).toLocaleString('de-DE',{maximumFractionDigits:d});
-const eur=x=>de(x,2)+' €';
-const tn=(x,d=2)=>de(x,d).replace(/,/g,'{,}');   // Zahl für KaTeX
 const PCT={tol:0.06};                               // Prozent: auf 1 Nachkommastelle gerundet reicht
 
-// Multiple-Choice aus einer Fragenbank – „Kartenstapel“, damit sich Fragen nicht direkt wiederholen
-const DECK={};
-function mcq(k){
-  if(!DECK[k]||!DECK[k].length)DECK[k]=shuffle(QB[k].map((_,i)=>i));
-  const [q,r,w,ex]=QB[k][DECK[k].pop()],ch=shuffle([r,...w]);
-  return{q,choices:ch,correct:ch.indexOf(r),sol:`Richtig: <b>${r}</b>${ex?'<br>'+ex:''}`};
-}
-function mc(q,r,w,sol){const ch=shuffle([r,...w]);return{q,choices:ch,correct:ch.indexOf(r),sol}}
-
 // [Frage, richtige Antwort, [falsche], Erklärung]
-const QB={
+Object.assign(QB,{
 b_grund:[
  ['Unternehmen U1 will mit einem Werbeetat von 50.000 € möglichst viele Kunden gewinnen. Welches Prinzip?','Maximalprinzip',['Minimalprinzip','Erwerbswirtschaftliches Prinzip','Autonomieprinzip'],'Input fix (50.000 €), Output maximieren.'],
  ['Eine Kamera mit festgelegter Ausstattung soll möglichst günstig gekauft werden. Welches Prinzip?','Minimalprinzip',['Maximalprinzip','Organprinzip','Rationalisierungsprinzip'],'Output fix, Input minimieren.'],
@@ -191,7 +179,7 @@ b_strat:[
  ['Was ist eine strategische Allianz?','Verknüpfung der Wertschöpfung von mind. zwei rechtlich und wirtschaftlich selbständigen Unternehmen zum Aufbau von Wettbewerbsvorteilen',['Fusion zweier Unternehmen','Ein Preiskartell','Ein Konzern mit Holding'],'Viele Partner (z. B. Star Alliance) = strategisches Netzwerk.'],
  ['Erfolgsfaktor einer Allianz laut Empirie?','Auswahl eines adäquaten Partners',['Möglichst viele Partner','Keine Ziele festlegen','Ein Partner dominiert alles'],'Weitere: richtiger Zeitpunkt, klare Ziele, ausgewogene Anreize, positive Einstellung, sorgfältige Vorbereitung.'],
 ],
-};
+});
 for(const k in QB)G['q_'+k]=()=>mcq(k);
 
 // ---------- Rechenaufgaben ----------
@@ -357,3 +345,7 @@ Wege: interne Entwicklung (schrittweise, Kompetenzen nutzen, Kultur stärken –
 <h3>Geschäftsbereichsebene (Porter)</h3><b>Kostenführerschaft</b> (Skaleneffekte = Menge je Periode/Fixkostendegression, Verbundeffekte = gemeinsame Ressourcen, Erfahrungseffekte = kumulierte Menge, Kostenmanagement) oder <b>Differenzierung</b> (USP, wahrgenommener Nutzen → Preispremium: Qualität, Marke, Innovation, Kundenbeziehung) – jeweils Gesamtmarkt oder <b>Nische</b>. Sonst „zwischen den Stühlen“. Outpacing = Kombination aus beidem.<br>Regeln: Rule Taker – Rule Maker – Rule Breaker (z. B. IKEA). Strategischer Würfel: Vorteil × Markt × Regeln.
 <h3>Kooperationsstrategien</h3>Strategische Allianz = Verknüpfung der Wertschöpfung selbständiger Unternehmen; viele Partner → strategisches Netzwerk (Star Alliance). Erfolgsfaktoren: richtiger Partner, Zeitpunkt, klare Ziele, Anreize, Einstellung, Vorbereitung.`},
 ];
+
+SUBJ.bwl={emo:'📊',name:'BWL',desc:'ABWL I + Management: Rentabilität, Rechtsformen, Finanzierung, Kultur, BCG …',topics:()=>BWL_TOPICS,
+  card:`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🎯 Klausur-Schwerpunkte</h3>Laut Vorlesung besonders wichtig: <b>Rentabilitäten</b> (EK, GK) berechnen, <b>Finanzierung</b>, <b>Rechtsformen</b>, <b>Matrizen</b> (BCG) und <b>Unternehmenskultur</b>. Nicht dran: Entwicklung der Managementlehre, Unternehmensverfassung, Entscheidungstheorie, Standort, Implementierung/Kontrolle.<div class="row"><button onclick="start('b_kenn')">Rentabilität</button><button onclick="start('b_strat')">BCG</button><button onclick="start('b_recht')">Rechtsformen</button><button onclick="start('b_fin')">Finanzierung</button><button onclick="start('b_mgmt')">Kultur</button></div></div>`,
+  hint:'Eingaben: Zahlen mit Komma (12,5), Tausenderpunkte erlaubt (40.000), Prozent ohne %-Zeichen. Prozentwerte auf eine Nachkommastelle genau reichen.'};
