@@ -18,6 +18,8 @@ Spielerische Lernseite für mehrere Fächer: `index.html` im Browser öffnen (l�
 
 Ein neues Fach: eigene `<fach>.js` nach diesem Muster anlegen und in `index.html` unter den anderen Fach-Dateien einbinden. Themen-IDs müssen über alle Fächer eindeutig sein (der Selbsttest prüft das).
 
+**Nach jeder Änderung an einer `.js`-Datei** die Zahl hinter `?v=` bei den `<script>`-Zeilen in `index.html` um eins erhöhen. Sonst mischt der Browser die neue Seite mit alten Dateien aus dem Cache, und Fächer fehlen.
+
 ## Online stellen (GitHub Pages)
 
 Settings → Pages → „Deploy from a branch“ → Branch `main`, Ordner `/ (root)` → Save. Nach ein bis zwei Minuten läuft die Seite unter `https://<benutzername>.github.io/<repo>/`.
