@@ -6,6 +6,8 @@ Spielerische Lernseite für mehrere Fächer: `index.html` im Browser öffnen (l�
 
 **BWL** (`bwl.js`, nur prüfungsrelevante Teile aus ABWL I und Management): Grundlagen & Ziele · Rentabilität & Leverage · Rechtsformen · Zusammenarbeit von Unternehmen · Organisation · Rechnungswesen · Finanzierung & Investition · Management, Ziele & Unternehmenskultur · Strategische Analyse · Strategien & BCG-Matrix.
 
+**Baukonstruktion** (`bau.js`, Skript Entwurfs- und Baukonstruktionstechnik): Architekt, HOAI & Planungsrecht · Gebäudeklassen & Sonderbauten · Gründung & Mauerwerk · Stahlbeton, Schalung & Decken · Wandaufbau, Dämmstoffe & Türen · Wärmeschutz & U-Wert · Feuchte, Wärmebrücken & Schimmel · Schall & Akustik · Treppen & Rampen · Dächer · Pläne verstehen · Gebäudehülle, A/V & Geschosshöhen. ❗ markiert Inhalte der Folien mit dem Ausrufezeichen-Männchen.
+
 Ein neues Fach: eigene `<fach>.js` mit Themenliste + Generatoren anlegen, in `index.html` einbinden und in `SUBJ` eintragen.
 
 ## Online stellen (GitHub Pages)
