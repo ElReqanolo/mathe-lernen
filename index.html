@@ -193,7 +193,7 @@ function check(){
 }
 function finish(){cur.done=true;const s=$('sol');s.className='sol';s.innerHTML='<b>Lösungsweg:</b><br>'+cur.g.sol;tex(s);hud();$('chk').textContent='Weiter ➜';if($('solb'))$('solb').remove();$('chk').focus()}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&cur&&$('chk')&&!e.target.closest('button,summary,a')){e.preventDefault();check()}});
-addEventListener('load',home);
+addEventListener('load',subjects);   // nach dem Neuladen immer auf der Startseite (Fachauswahl)
 </script>
 <script src="mathe.js?v=2"></script>
 <script src="bwl.js?v=2"></script>
