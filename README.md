@@ -1,13 +1,15 @@
-# Mathe-Quest
+# Lern-Quest
 
-Spielerische Lernseite zu den Mathe-Unterlagen: `index.html` im Browser öffnen (läuft offline, KaTeX liegt in `katex/`).
+Spielerische Lernseite für mehrere Fächer: `index.html` im Browser öffnen (läuft offline, KaTeX liegt in `katex/`). Startseite = Fachauswahl; XP, Level und Serie zählen fächerübergreifend.
 
-Themen: LGS & Interpolation · Vektoren & Geraden · Skalarprodukt & Winkel · Ebenen & Vektorprodukt · Abstände · Komplexe Zahlen · Polarform, Wurzeln & Logarithmus · Polynomdivision & Restsatz.
+**Mathe:** LGS & Interpolation · Vektoren & Geraden · Skalarprodukt & Winkel · Ebenen & Vektorprodukt · Abstände · Komplexe Zahlen · Polarform, Wurzeln & Logarithmus · Polynomdivision & Restsatz – dazu die passenden Aufgaben der Probeklausur HM1 (2014).
 
-Dazu die passenden Aufgaben der Probeklausur HM1 (2014) mit Lösungsweg und Selbstbewertung.
+**BWL** (`bwl.js`, nur prüfungsrelevante Teile aus ABWL I und Management): Grundlagen & Ziele · Rentabilität & Leverage · Rechtsformen · Zusammenarbeit von Unternehmen · Organisation · Rechnungswesen · Finanzierung & Investition · Management, Ziele & Unternehmenskultur · Strategische Analyse · Strategien & BCG-Matrix.
+
+Ein neues Fach: eigene `<fach>.js` mit Themenliste + Generatoren anlegen, in `index.html` einbinden und in `SUBJ` eintragen.
 
 ## Online stellen (GitHub Pages)
 
-Settings → Pages → „Deploy from a branch“ → Branch mit dieser `index.html` wählen, Ordner `/ (root)` → Save. Nach ein bis zwei Minuten läuft die Seite unter `https://<benutzername>.github.io/mathe/`.
+Settings → Pages → „Deploy from a branch“ → Branch `main`, Ordner `/ (root)` → Save. Nach ein bis zwei Minuten läuft die Seite unter `https://<benutzername>.github.io/<repo>/`.
 
 Selbsttest: `node selftest.js` (braucht Playwright).

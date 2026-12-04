@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mathe-Quest</title>
+<title>Lern-Quest</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('mq-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 <link rel="stylesheet" href="katex/katex.min.css">
 <script defer src="katex/katex.min.js"></script>
@@ -57,7 +57,7 @@ svg.gauss{max-width:100%;touch-action:manipulation;cursor:crosshair;background:v
 </head>
 <body>
 <header>
-  <h1 onclick="home()" title="Startseite">🧮 Mathe-Quest</h1>
+  <h1 id="brand" onclick="subjects()" title="Fächer">🎓 Lern-Quest</h1>
   <span class="stat" id="lvl"></span>
   <div class="bar" aria-hidden="true"><i id="xpbar"></i></div>
   <span class="stat" id="xp"></span>
@@ -97,12 +97,14 @@ const niceVec=()=>{const q=pick(QUADS);return[shuffle(q.slice(0,3)).map(x=>x*pic
 
 // Eingabe: erlaubt 1,5 | 3/4 | sqrt(2) | √2 | pi/4 | 2^3
 function parseNum(s){
-  s=String(s).trim().toLowerCase().replace(/,/g,'.').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/[−–]/g,'-').replace(/°/g,'');
+  s=String(s).trim().toLowerCase().replace(/[€%]/g,'').trim().replace(/(\d)[\s\u00a0]+(?=\d{3}\b)/g,'$1');
+  if(/^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'');  // deutsche Tausenderpunkte
+  s=s.replace(/,/g,'.').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/[−–]/g,'-').replace(/°/g,'');
   if(!s||!/^[0-9.+\-*/()\s^]*$/.test(s.replace(/sqrt|pi/g,'')))return NaN;
   s=s.replace(/(\d|\))\s*(pi|sqrt|\()/g,'$1*$2').replace(/(pi)\s*(\d|sqrt|\()/g,'$1*$2').replace(/pi/g,'Math.PI').replace(/sqrt/g,'Math.sqrt').replace(/\^/g,'**');
   try{const v=Function('"use strict";return ('+s+')')();return typeof v==='number'&&isFinite(v)?v:NaN}catch{return NaN}
 }
-function close(v,a,mod){let d=Math.abs(v-a);if(mod){d=md(v-a,mod);d=Math.min(d,mod-d)}return d<=(mod===360?0.6:0.02+0.002*Math.abs(a))}
+function close(v,a,mod,tol){let d=Math.abs(v-a);if(mod){d=md(v-a,mod);d=Math.min(d,mod-d)}return d<=(tol??(mod===360?0.6:0.02+0.002*Math.abs(a)))}
 
 // ---------- SVG ----------
 function gaussSvg(id,R=5){const s=30,W=(2*R+2)*s,o=W/2;let g='';
@@ -312,7 +314,7 @@ function klausur(){cur=null;const P=S.pk||{};let html=PK.map((a,ai)=>`<div class
 function pkRate(k,v){S.pk=S.pk||{};S.pk[k]=v;save();const y=scrollY;klausur();scrollTo(0,y)}
 
 // ---------- Zustand ----------
-const S=Object.assign({xp:0,streak:0,boss:0,t:{}},JSON.parse(localStorage.getItem('mq')||'{}'));
+const S=Object.assign({xp:0,streak:0,boss:0,t:{},f:''},JSON.parse(localStorage.getItem('mq')||'{}'));
 const save=()=>localStorage.setItem('mq',JSON.stringify(S));
 const $=id=>document.getElementById(id);
 const tex=el=>window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
@@ -322,19 +324,24 @@ function hud(){$('theme').textContent=document.documentElement.dataset.theme==='
 function confetti(){for(let i=0;i<18;i++){const e=document.createElement('span');e.className='conf';e.textContent=pick(['🎉','⭐','✨','🧮','💜']);e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),1700)}}
 function show(html){const a=$('app');a.innerHTML=html;tex(a);hud();scrollTo(0,0)}
 
-function home(){cur=null;show(`<p>Wähle ein Thema – lies den <b>Spickzettel</b> und sammle XP beim <b>Üben</b>. Für ⭐ brauchst du 5 / 15 / 30 richtige Antworten.</p>
-<div class="card" style="margin-bottom:1rem;background:linear-gradient(135deg,#6c4cf5,#a34cf5);color:#fff"><h3 style="margin:.2rem 0">👾 Boss-Kampf</h3>10 gemischte Aufgaben, 3 Leben. Rekord: <b>${S.boss}</b><div class="row"><button class="sec" onclick="start(null)">Kampf starten</button></div></div>
-<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">📝 Probeklausur HM1</h3>Die Aufgaben zu euren Themen mit Lösungsweg und Selbstbewertung. Stand: <b>${Object.values(S.pk||{}).reduce((x,y)=>x+y,0)} P</b><div class="row"><button onclick="klausur()">Zur Probeklausur</button></div></div>
-<div class="grid">${TOPICS.map(t=>{const st=S.t[t.id]||{ok:0};return`<div class="card topic"><div class="emo">${t.emo}</div><h3>${t.name}</h3><div class="stars" aria-label="${st.ok} richtig">${stars(st.ok)}</div><div class="mut">${st.ok} richtig gelöst</div><div class="row"><button onclick="start('${t.id}')">Üben</button><button class="sec" onclick="theory('${t.id}')">Spickzettel</button></div></div>`}).join('')}</div>
-<p class="mut">Eingaben: Dezimalzahlen mit Komma oder Punkt, Brüche (3/4), Wurzeln (sqrt(2) oder √2), π als pi.</p>`)}
-function theory(id){const t=TOPICS.find(x=>x.id===id);show(`<div class="card theory"><div class="tag">${t.emo} Spickzettel</div><h2>${t.name}</h2>${t.theory}<div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="home()">Zurück</button></div></div>`)}
+const SUBJ={mathe:{emo:'🧮',name:'Mathe',desc:'LGS, Vektoren, Ebenen, Abstände, komplexe Zahlen, Polynome',topics:()=>TOPICS},
+ bwl:{emo:'📊',name:'BWL',desc:'ABWL I + Management: Rentabilität, Rechtsformen, Finanzierung, Kultur, BCG …',topics:()=>BWL_TOPICS}};
+const fach=()=>SUBJ[S.f]||SUBJ.mathe, recK=()=>S.f==='bwl'?'bossBwl':'boss';
+function subjects(){cur=null;$('brand').textContent='🎓 Lern-Quest';show(`<p>Welches Fach willst du lernen? XP, Level und Serie zählen fächerübergreifend.</p><div class="grid">${Object.entries(SUBJ).map(([k,f])=>{const T=f.topics(),ok=T.reduce((n,t)=>n+((S.t[t.id]||{}).ok||0),0),full=T.filter(t=>((S.t[t.id]||{}).ok||0)>=30).length;
+ return`<div class="card topic"><div class="emo">${f.emo}</div><h3>${f.name}</h3><div class="mut">${f.desc}</div><p>${T.length} Themen · ${ok} richtig gelöst<br><span class="stars">★</span> ${full} von ${T.length} Themen gemeistert</p><div class="row"><button onclick="S.f='${k}';save();home()">Lernen</button></div></div>`}).join('')}</div>`)}
+function home(){if(!SUBJ[S.f])return subjects();cur=null;const F=fach(),T=F.topics();$('brand').textContent=F.emo+' '+F.name+'-Quest';show(`<div class="row" style="margin-top:0"><button class="sec" onclick="subjects()">← Fach wechseln</button></div><p>Wähle ein Thema – lies den <b>Spickzettel</b> und sammle XP beim <b>Üben</b>. Für ⭐ brauchst du 5 / 15 / 30 richtige Antworten.</p>
+<div class="card" style="margin-bottom:1rem;background:linear-gradient(135deg,#6c4cf5,#a34cf5);color:#fff"><h3 style="margin:.2rem 0">👾 Boss-Kampf</h3>10 gemischte Aufgaben, 3 Leben. Rekord: <b>${S[recK()]||0}</b><div class="row"><button class="sec" onclick="start(null)">Kampf starten</button></div></div>
+${S.f==='mathe'?`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">📝 Probeklausur HM1</h3>Die Aufgaben zu euren Themen mit Lösungsweg und Selbstbewertung. Stand: <b>${Object.values(S.pk||{}).reduce((x,y)=>x+y,0)} P</b><div class="row"><button onclick="klausur()">Zur Probeklausur</button></div></div>`:`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🎯 Klausur-Schwerpunkte</h3>Laut Vorlesung besonders wichtig: <b>Rentabilitäten</b> (EK, GK) berechnen, <b>Finanzierung</b>, <b>Rechtsformen</b>, <b>Matrizen</b> (BCG) und <b>Unternehmenskultur</b>. Nicht dran: Entwicklung der Managementlehre, Unternehmensverfassung, Entscheidungstheorie, Standort, Implementierung/Kontrolle.<div class="row"><button onclick="start('b_kenn')">Rentabilität</button><button onclick="start('b_strat')">BCG</button><button onclick="start('b_recht')">Rechtsformen</button><button onclick="start('b_fin')">Finanzierung</button><button onclick="start('b_mgmt')">Kultur</button></div></div>`}
+<div class="grid">${T.map(t=>{const st=S.t[t.id]||{ok:0};return`<div class="card topic"><div class="emo">${t.emo}</div><h3>${t.name}</h3><div class="stars" aria-label="${st.ok} richtig">${stars(st.ok)}</div><div class="mut">${st.ok} richtig gelöst</div><div class="row"><button onclick="start('${t.id}')">Üben</button><button class="sec" onclick="theory('${t.id}')">Spickzettel</button></div></div>`}).join('')}</div>
+<p class="mut">${S.f==='mathe'?'Eingaben: Dezimalzahlen mit Komma oder Punkt, Brüche (3/4), Wurzeln (sqrt(2) oder √2), π als pi.':'Eingaben: Zahlen mit Komma (12,5), Tausenderpunkte erlaubt (40.000), Prozent ohne %-Zeichen. Prozentwerte auf eine Nachkommastelle genau reichen.'}</p>`)}
+function theory(id){const t=fach().topics().find(x=>x.id===id);show(`<div class="card theory"><div class="tag">${t.emo} Spickzettel</div><h2>${t.name}</h2>${t.theory}<div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="home()">Zurück</button></div></div>`)}
 
 let cur=null;
 function start(id){cur={id,boss:!id,n:0,lives:3,score:0};next()}
 function next(){
-  if(cur.boss&&(cur.n>=10||cur.lives<=0)){const win=cur.lives>0;if(cur.score>S.boss){S.boss=cur.score;save()}if(win)confetti();
-    return show(`<div class="card" style="text-align:center"><h2>${win?'🏆 Boss besiegt!':'💀 Game Over'}</h2><p>${cur.score} von ${cur.n} richtig · Rekord: ${S.boss}</p><div class="row" style="justify-content:center"><button onclick="start(null)">Nochmal</button><button class="sec" onclick="home()">Themen</button></div></div>`)}
-  const t=cur.boss?pick(TOPICS):TOPICS.find(x=>x.id===cur.id),g=G[pick(t.gens)]();
+  if(cur.boss&&(cur.n>=10||cur.lives<=0)){const win=cur.lives>0;if(cur.score>(S[recK()]||0)){S[recK()]=cur.score;save()}if(win)confetti();
+    return show(`<div class="card" style="text-align:center"><h2>${win?'🏆 Boss besiegt!':'💀 Game Over'}</h2><p>${cur.score} von ${cur.n} richtig · Rekord: ${S[recK()]}</p><div class="row" style="justify-content:center"><button onclick="start(null)">Nochmal</button><button class="sec" onclick="home()">Themen</button></div></div>`)}
+  const T=fach().topics(),t=cur.boss?pick(T):T.find(x=>x.id===cur.id),g=G[pick(t.gens)]();
   cur.g=g;cur.t=t;cur.tries=0;cur.done=false;cur.sel=null;cur.click=null;cur.n++;
   let inp='';
   if(g.fields)inp=`<div class="fields">${g.fields.map((f,i)=>`<label>$${f.l}=$ <input data-i="${i}" autocomplete="off" aria-label="${f.l.replace(/[\\${}]/g,'')}"></label>`).join('')}</div>`;
@@ -352,7 +359,7 @@ function next(){
 }
 function correct(g){
   if(g.fields){const v=[...document.querySelectorAll('.fields input')].map(i=>parseNum(i.value));if(v.some(isNaN))return null;
-    return g.check?g.check(v):g.fields.every((f,i)=>close(v[i],f.a,f.mod))}
+    return g.check?g.check(v):g.fields.every((f,i)=>close(v[i],f.a,f.mod,f.tol))}
   if(g.choices)return cur.sel===null?null:cur.sel===g.correct;
   return cur.click?cur.click[0]===g.click[0]&&cur.click[1]===g.click[1]:null}
 function check(){
@@ -372,5 +379,6 @@ function finish(){cur.done=true;const s=$('sol');s.className='sol';s.innerHTML='
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&cur&&$('chk')){e.preventDefault();check()}});
 addEventListener('load',home);
 </script>
+<script src="bwl.js"></script>
 </body>
 </html>
