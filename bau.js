@@ -1,6 +1,6 @@
 // ===== Baukonstruktion: Entwurfs- und Baukonstruktionstechnik (Bossmann, TFM 2026) =====
 // ❗ = Inhalt steht auf einer Folie mit dem Ausrufezeichen-Männchen (laut Vorlesung besonders wichtig)
-// nutzt de, tn, mc, mcq, QB aus bwl.js
+// nutzt de, tn, mc, mcq, QB, G, SUBJ aus index.html
 
 Object.assign(QB,{
 bau_plan:[
@@ -304,3 +304,7 @@ $R_{si}=0{,}13$, $R_{se}=0{,}04$. <b>Je kleiner U, desto besser gedämmt.</b> $\
 <h3>A/V-Verhältnis ❗</h3>$$\\frac{A}{V}=\\frac{\\text{wärmeübertragende Hüllfläche}}{\\text{beheiztes Volumen}}$$Kleiner = kompakter = weniger Verluste. Gleiches Volumen: Halbkugel 1,00 … gegliederte Form 1,78. Große kompakte Gebäude: kleines A/V (0,27), kleine/gegliederte: groß (0,7).
 <h3>Geschosshöhen</h3>LBO BW § 34: lichte Höhe Aufenthaltsräume ≥ <b>2,30 m</b> (Dachraum 2,20 m über ½ der Fläche), notwendige Fenster ≥ 1/10 der Grundfläche. ArbStättV: lichte Höhe abhängig von der Grundfläche.<br>Bürobau: 3,00–3,10 m (wenig Installation) · 3,40 m (Installation ohne Lüftung) · 3,70 m (Lüftung) · 4,20 m (Großraum, kreuzende Kanäle). <b>Abgehängte Decke ❗</b> = Installationsraum.`},
 ];
+
+SUBJ.bau={emo:'🏛️',name:'Baukonstruktion',desc:'Entwurfs- & Baukonstruktionstechnik: Gebäudeklassen, Mauerwerk, U-Wert, Feuchte, Schall, Treppen, Dächer, Pläne',topics:()=>BAU_TOPICS,
+  card:`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">❗ Klausur-Schwerpunkte</h3>Alles mit <b>❗</b> stand auf Folien mit dem Ausrufezeichen-Männchen – laut Vorlesung besonders wichtig: <b>Gebäudeklassen & Sonderbauten</b>, <b>Mauermaße</b>, <b>Stahlbeton</b>, <b>Mindestwärmeschutz & Wärmebrücken</b>, <b>Feuchte/Glaser</b>, <b>Schall</b>, <b>Treppen & Rampen</b>, <b>Flachdächer</b>, <b>Pläne lesen</b>, <b>A/V</b>.<div class="row"><button onclick="start('bau_lbo')">Gebäudeklassen</button><button onclick="start('bau_waerme')">U-Wert</button><button onclick="start('bau_feuchte')">Feuchte</button><button onclick="start('bau_treppe')">Treppen</button><button onclick="start('bau_plaene')">Pläne</button></div></div>`,
+  hint:'Eingaben: Zahlen mit Komma oder Punkt (0,185). Einheiten stehen am Feld – nur die Zahl eintippen.'};

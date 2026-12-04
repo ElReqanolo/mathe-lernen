@@ -2,7 +2,7 @@
 
 Spielerische Lernseite für mehrere Fächer: `index.html` im Browser öffnen (läuft offline, KaTeX liegt in `katex/`). Startseite = Fachauswahl; XP, Level und Serie zählen fächerübergreifend.
 
-**Mathe:** LGS & Interpolation · Vektoren & Geraden · Skalarprodukt & Winkel · Ebenen & Vektorprodukt · Abstände · Komplexe Zahlen · Polarform, Wurzeln & Logarithmus · Polynomdivision & Restsatz – dazu die passenden Aufgaben der Probeklausur HM1 (2014).
+**Mathe** (`mathe.js`): LGS & Interpolation · Vektoren & Geraden · Skalarprodukt & Winkel · Ebenen & Vektorprodukt · Abstände · Komplexe Zahlen · Polarform, Wurzeln & Logarithmus · Polynomdivision & Restsatz – dazu die passenden Aufgaben der Probeklausur HM1 (2014).
 
 **BWL** (`bwl.js`, nur prüfungsrelevante Teile aus ABWL I und Management): Grundlagen & Ziele · Rentabilität & Leverage · Rechtsformen · Zusammenarbeit von Unternehmen · Organisation · Rechnungswesen · Finanzierung & Investition · Management, Ziele & Unternehmenskultur · Strategische Analyse · Strategien & BCG-Matrix.
 
@@ -10,10 +10,24 @@ Spielerische Lernseite für mehrere Fächer: `index.html` im Browser öffnen (l�
 
 **Facility Management** (`fm.js`, FM1 Grundlagen Teil 1–3): Was ist FM? · Berufsbild & Einsatzbereiche · FM-Modell DIN EN 15221 · Vom Gebäudedienst zum FM-Prozess (GEFMA 650-2) · FM vs. Gebäudemanagement · Leistungsmodell · Funktionsmodell (RealFM) · Servicegliederung DIN 32736 & EN 15221.
 
-Ein neues Fach: eigene `<fach>.js` mit Themenliste + Generatoren anlegen, in `index.html` einbinden und in `SUBJ` eintragen.
+## Aufbau
+
+- `index.html` – Seitengerüst, Design und Spiellogik (Quiz, Boss-Kampf, XP, Speicherstand) plus gemeinsame Helfer (`ri`, `pick`, `shuffle`, `de`, `tn`, `mc`, `mcq`, Fragenbank `QB`).
+- `mathe.js`, `bwl.js`, `bau.js`, `fm.js` – je ein Fach: Generatoren (`Object.assign(G,{…})`), Themenliste und Eintrag `SUBJ.<fach>={…}`.
+- `katex/` – KaTeX 0.16.11 für die Formeln (MIT-Lizenz, siehe `katex/LICENSE`).
+
+Ein neues Fach: eigene `<fach>.js` nach diesem Muster anlegen und in `index.html` unter den anderen Fach-Dateien einbinden. Themen-IDs müssen über alle Fächer eindeutig sein (der Selbsttest prüft das).
 
 ## Online stellen (GitHub Pages)
 
 Settings → Pages → „Deploy from a branch“ → Branch `main`, Ordner `/ (root)` → Save. Nach ein bis zwei Minuten läuft die Seite unter `https://<benutzername>.github.io/<repo>/`.
 
-Selbsttest: `node selftest.js` (braucht Playwright).
+## Selbsttest
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+Läuft auf GitHub automatisch bei jedem Push (`.github/workflows/test.yml`).
