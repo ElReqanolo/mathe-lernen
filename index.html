@@ -76,15 +76,21 @@ details[open]>.sol{animation:rise .3s ease-out}
 @keyframes broke{0%{transform:scale(1)}35%{transform:scale(1.5)}55%{transform:scale(1.5) rotate(-14deg)}75%{transform:scale(1.5) rotate(10deg)}100%{transform:scale(1)}}
 .hearts .broke{display:inline-block;animation:broke .7s ease-out}
 /* Level-Aufstieg: Vollbild-Feier */
-.lvlup{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle,rgba(108,76,245,.55) 0,rgba(20,17,31,.35) 45%,transparent 75%);animation:lvFade 3.2s ease-out forwards}
-.lvlup .rays{position:absolute;width:min(120vmin,900px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(rgba(242,169,0,.55) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 68%);mask:radial-gradient(circle,#000 18%,transparent 68%);animation:lvRays 3.2s ease-out forwards}
+.lvlup{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle,rgba(108,76,245,.55) 0,rgba(20,17,31,.35) 45%,transparent 75%);animation:lvFade 4.2s ease-out forwards}
+.lvlup .rays{position:absolute;width:min(120vmin,900px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(rgba(242,169,0,.55) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 68%);mask:radial-gradient(circle,#000 18%,transparent 68%);animation:lvRays 4.2s ease-out forwards}
 .lvlup .ring{position:absolute;width:10rem;aspect-ratio:1;border-radius:50%;border:6px solid var(--gold);animation:lvRing 1s .25s ease-out both}
 .lvlup .badge{position:relative;width:10rem;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fff6c9,#f2a900 55%,#b87400);color:#3b2600;box-shadow:0 0 0 6px #fff4,0 0 60px 15px rgba(242,169,0,.7);animation:lvBadge 1s cubic-bezier(.2,1.6,.4,1) both,lvPulse 1.2s 1s ease-in-out 2}
 .lvlup .badge small{font-weight:800;letter-spacing:.25em;font-size:.85rem}
 .lvlup .badge b{font-size:4.2rem;line-height:1;font-weight:900;text-shadow:0 2px 0 #fff8}
 .lvlup .msg{position:relative;margin-top:1.4rem;color:#fff;font-size:1.6rem;font-weight:900;letter-spacing:.04em;text-shadow:0 3px 14px #000a,0 0 22px rgba(242,169,0,.9);animation:lvMsg .6s .45s ease-out both}
+.lvlup .gifts{position:relative;margin-top:.8rem;display:flex;flex-direction:column;align-items:center;gap:.35rem;animation:lvMsg .6s .9s ease-out both}
+.lvlup .gifts span{background:#fffe;color:#22223b;font-weight:700;padding:.3rem .9rem;border-radius:99px;box-shadow:0 4px 14px #0004}
 .lvlup .spark{position:absolute;font-size:1.6rem;animation:lvSpark 1.4s cubic-bezier(.1,.8,.3,1) both}
-@keyframes lvFade{0%{opacity:0}8%,80%{opacity:1}100%{opacity:0}}
+@keyframes lvFade{0%{opacity:0}6%,85%{opacity:1}100%{opacity:0}}
+.ch.gone{opacity:.35;text-decoration:line-through;cursor:not-allowed;animation:none;transform:none;box-shadow:none}
+.fields input.given{border-color:var(--gold);background:var(--soft)}
+.rank{display:none}@media (min-width:640px){.rank{display:inline}}
+.rw{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin:.4rem 0}
 @keyframes lvRays{0%{transform:scale(.2) rotate(0)}30%{transform:scale(1) rotate(40deg)}100%{transform:scale(1.1) rotate(160deg)}}
 @keyframes lvRing{0%{transform:scale(.6);opacity:1}100%{transform:scale(3.2);opacity:0}}
 @keyframes lvBadge{0%{transform:scale(0) rotate(-200deg)}100%{transform:scale(1) rotate(0)}}
@@ -106,7 +112,7 @@ table.fs td{text-align:left}table.fs td:first-child{color:var(--mut)}
 <body>
 <header>
   <h1><button id="brand" onclick="subjects()" title="Zur Fächerauswahl">🎓 Lern-Quest</button></h1>
-  <span class="stat" id="lvl"></span>
+  <span class="stat" id="lvl"></span><span class="stat rank" id="rank"></span>
   <div class="bar" aria-hidden="true"><i id="xpbar"></i></div>
   <span class="stat" id="xp"></span>
   <span class="stat" id="streak" title="Serie richtiger Antworten"></span>
@@ -162,19 +168,26 @@ const tex=el=>{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{
 const stars=n=>n>=30?'★★★':n>=15?'★★☆':n>=5?'★☆☆':'☆☆☆';
 function toggleTheme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('mq-theme',t)}catch(e){}hud()}
 const bump=(id,t)=>{const e=$(id),o=e.textContent;if(o&&o!==t){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}e.textContent=t;return o};
-function hud(){$('theme').textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙';const lv='Level '+(Math.floor(S.xp/100)+1),o=bump('lvl',lv);if(o&&o!==lv)levelUp(Math.floor(S.xp/100)+1);$('xpbar').style.width=(S.xp%100)+'%';bump('xp',S.xp+' XP');bump('streak','🔥 '+S.streak)}
-function levelUp(n){document.querySelector('.lvlup')?.remove();const e=document.createElement('div');e.className='lvlup';e.setAttribute('role','status');
-  e.innerHTML=`<div class="rays"></div><div class="ring"></div><div class="badge" aria-hidden="true"><small>LEVEL</small><b>${n}</b></div><div class="msg">Level ${n} erreicht!</div>`+
+// ---------- Level-Belohnungen ----------
+const RANKS=[[1,'Neuling'],[2,'Lehrling'],[3,'Entdecker'],[5,'Kenner'],[8,'Profi'],[12,'Meister'],[16,'Großmeister'],[20,'Legende']];
+const lvlOf=()=>Math.floor(S.xp/100)+1, rankOf=l=>RANKS.filter(x=>x[0]<=l).pop()[1], livesOf=l=>3+(l>=5)+(l>=10), JMAX=5;
+// Joker für jedes noch nicht belohnte Level (auch rückwirkend für bestehende Spielstände)
+function grant(){const l=lvlOf(),jl=S.jl||1;if(l<=jl)return 0;const add=Math.min(JMAX-(S.joker||0),l-jl);S.joker=(S.joker||0)+Math.max(0,add);S.jl=l;save();return add}
+function hud(){$('theme').textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙';const l=lvlOf(),lv='Level '+l,j=grant(),o=bump('lvl',lv);$('rank').textContent=rankOf(l);if(o&&o!==lv)levelUp(l,j);$('xpbar').style.width=(S.xp%100)+'%';bump('xp',S.xp+' XP');bump('streak','🔥 '+S.streak)}
+function levelUp(n,j){const gifts=[j>0?'+1 🃏 Joker':'🃏 Joker-Vorrat voll ('+JMAX+')'];if(rankOf(n)!==rankOf(n-1))gifts.unshift('🏅 Neuer Rang: '+rankOf(n));if(livesOf(n)>livesOf(n-1))gifts.push('❤️ +1 Leben im Boss-Kampf');document.querySelector('.lvlup')?.remove();const e=document.createElement('div');e.className='lvlup';e.setAttribute('role','status');
+  e.innerHTML=`<div class="rays"></div><div class="ring"></div><div class="badge" aria-hidden="true"><small>LEVEL</small><b>${n}</b></div><div class="msg">Level ${n} erreicht!</div><div class="gifts">${gifts.map(x=>`<span>${x}</span>`).join('')}</div>`+
     Array.from({length:28},(_,i)=>{const a=i/28*2*Math.PI,d=30+Math.random()*25;return`<span class="spark" aria-hidden="true" style="--dx:${Math.cos(a)*d}vmin;--dy:${Math.sin(a)*d}vmin;--r:${ri(-200,200)}deg;animation-delay:${.2+Math.random()*.2}s">${pick(['⭐','✨','🌟','💛','🎉'])}</span>`}).join('');
-  document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}
+  document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}
 function confetti(){for(let i=0;i<18;i++){const e=document.createElement('span');e.className='conf';e.textContent=pick(['🎉','⭐','✨','🧮','💜']);e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),1700)}}
 function show(html){const a=$('app'),lost=!a.contains(document.activeElement)||document.activeElement===document.body;a.innerHTML=html;tex(a);hud();scrollTo(0,0);if(lost||!a.contains(document.activeElement))a.focus({preventScroll:true})}
 
 const fach=()=>SUBJ[S.f]||SUBJ.mathe, recK=()=>({mathe:'boss',bwl:'bossBwl'})[S.f]||'boss_'+S.f;
-function subjects(){cur=null;$('brand').textContent='🎓 Lern-Quest';show(`<h2 class="sr">Fächer</h2><p>Welches Fach willst du lernen? XP, Level und Serie zählen fächerübergreifend.</p><div class="grid">${Object.entries(SUBJ).map(([k,f])=>{const T=f.topics(),ok=T.reduce((n,t)=>n+((S.t[t.id]||{}).ok||0),0),full=T.filter(t=>((S.t[t.id]||{}).ok||0)>=30).length;
+function rewards(){const l=lvlOf(),nx=[...RANKS.map(x=>x[0]),5,10].filter(x=>x>l).sort((a,b)=>a-b)[0],what=nx&&[RANKS.find(x=>x[0]===nx)&&'Rang „'+rankOf(nx)+'“',livesOf(nx)>livesOf(nx-1)&&'❤️ '+livesOf(nx)+'. Leben im Boss-Kampf'].filter(Boolean).join(' + ');
+  return`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🏅 Level ${l} · ${rankOf(l)}</h3><div class="rw"><span>🃏 <b>${S.joker||0}</b> von ${JMAX} Jokern</span><span>❤️ <b>${livesOf(l)}</b> Leben im Boss-Kampf</span><span>⭐ noch <b>${100-S.xp%100} XP</b> bis Level ${l+1}</span></div><div class="mut">Jeder Level-Aufstieg bringt <b>+1 Joker</b>: blendet bei Auswahlfragen die Hälfte der falschen Antworten aus oder trägt bei Rechenaufgaben einen Wert richtig ein (dafür gibt's nur halbe XP).${what?` Nächste Belohnung bei <b>Level ${nx}</b>: ${what}.`:''}</div></div>`}
+function subjects(){cur=null;$('brand').textContent='🎓 Lern-Quest';show(`<h2 class="sr">Fächer</h2><p>Welches Fach willst du lernen? XP, Level und Serie zählen fächerübergreifend.</p>${rewards()}<div class="grid">${Object.entries(SUBJ).map(([k,f])=>{const T=f.topics(),ok=T.reduce((n,t)=>n+((S.t[t.id]||{}).ok||0),0),full=T.filter(t=>((S.t[t.id]||{}).ok||0)>=30).length;
  return`<div class="card topic"><div class="emo">${f.emo}</div><h3>${f.name}</h3><div class="mut">${f.desc}</div><p>${T.length} Themen · ${ok} richtig gelöst<br><span class="stars">★</span> ${full} von ${T.length} Themen gemeistert</p><div class="row"><button onclick="S.f='${k}';save();home()">Lernen</button></div></div>`}).join('')}</div>`)}
 function home(){if(!SUBJ[S.f])return subjects();cur=null;const F=fach(),T=F.topics();$('brand').textContent=F.emo+' '+(F.short||F.name)+'-Quest';show(`<h2 class="sr">${F.name}: Themen</h2><div class="row" style="margin-top:0"><button class="sec" onclick="subjects()">← Fach wechseln</button>${T.some(t=>t.formeln)?'<button class="sec" onclick="formeln()">📋 Formelsammlung</button>':''}</div><p>Wähle ein Thema – lies zuerst die <b>Erklärung</b> (wie die Aufgaben gehen und warum), dann sammle XP beim <b>Üben</b>. <b>Spickzettel</b> und <b>Formeln</b> sind zum Nachschlagen. Für ⭐ brauchst du 5 / 15 / 30 richtige Antworten.</p>
-<div class="card" style="margin-bottom:1rem;background:linear-gradient(135deg,#6c4cf5,#a34cf5);color:#fff"><h3 style="margin:.2rem 0">👾 Boss-Kampf</h3>10 gemischte Aufgaben, 3 Leben. Rekord: <b>${S[recK()]||0}</b><div class="row"><button class="sec" onclick="start(null)">Kampf starten</button></div></div>
+<div class="card" style="margin-bottom:1rem;background:linear-gradient(135deg,#6c4cf5,#a34cf5);color:#fff"><h3 style="margin:.2rem 0">👾 Boss-Kampf</h3>10 gemischte Aufgaben, ${livesOf(lvlOf())} Leben. Rekord: <b>${S[recK()]||0}</b><div class="row"><button class="sec" onclick="start(null)">Kampf starten</button></div></div>
 ${F.card||''}
 <div class="grid">${T.map(t=>{const st=S.t[t.id]||{ok:0};return`<div class="card topic"><div class="emo">${t.emo}</div><h3>${t.name}</h3><div class="stars" aria-label="${st.ok} richtig">${stars(st.ok)}</div><div class="mut">${st.ok} richtig gelöst</div><div class="row"><button onclick="lern('${t.id}')">📖 Erklärung</button><button onclick="start('${t.id}')">Üben</button><button class="sec" onclick="theory('${t.id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${t.id}')">Formeln</button>`:''}</div></div>`}).join('')}</div>
 <p class="mut">${F.hint||''}</p>`)}
@@ -184,7 +197,7 @@ function lern(id){const t=fach().topics().find(x=>x.id===id);show(`<div class="c
 function formeln(id){const T=fach().topics().filter(t=>t.formeln&&(!id||t.id===id));show(`<div class="card theory"><div class="tag">📋 Formelsammlung</div><h2>${id?T[0].name:fach().name}</h2>${T.map(t=>(id?'':`<h3>${t.emo} ${t.name}</h3>`)+t.formeln).join('')}<div class="row">${id?`<button onclick="start('${id}')">Jetzt üben</button>`:''}<button class="sec" onclick="home()">Zurück</button></div></div>`)}
 
 let cur=null;
-function start(id){cur={id,boss:!id,n:0,lives:3,score:0};next()}
+function start(id){const L=livesOf(lvlOf());cur={id,boss:!id,n:0,lives:L,max:L,score:0};next()}
 function next(){
   if(cur.boss&&(cur.n>=10||cur.lives<=0)){const win=cur.lives>0;if(cur.score>(S[recK()]||0)){S[recK()]=cur.score;save()}if(win)confetti();
     return show(`<div class="card" style="text-align:center"><h2>${win?'🏆 Boss besiegt!':'💀 Game Over'}</h2><p>${cur.score} von ${cur.n} richtig · Rekord: ${S[recK()]}</p><div class="row" style="justify-content:center"><button onclick="start(null)">Nochmal</button><button class="sec" onclick="home()">Themen</button></div></div>`)}
@@ -194,19 +207,28 @@ function next(){
   if(g.fields)inp=`<div class="fields">${g.fields.map((f,i)=>`<label>$${f.l}=$ <input data-i="${i}" autocomplete="off" aria-label="${f.l.replace(/[\\${}]/g,'')}"></label>`).join('')}</div>`;
   else if(g.choices)inp=`<div class="choices">${g.choices.map((c,i)=>`<button class="ch" data-i="${i}" aria-pressed="false">${c}</button>`).join('')}</div>`;
   else inp=gaussSvg('gz')+'<div class="mut" id="gzs" aria-live="polite"></div>';
-  show(`<div class="card" id="qc"><div class="tag">${t.emo} ${t.name}${cur.boss?` · Aufgabe ${cur.n}/10`:''}</div>${cur.boss?`<div class="hearts" role="img" aria-label="${cur.lives} Leben">${'❤️'.repeat(cur.lives)}${'🖤'.repeat(3-cur.lives)}</div>`:''}
+  show(`<div class="card" id="qc"><div class="tag">${t.emo} ${t.name}${cur.boss?` · Aufgabe ${cur.n}/10`:''}</div>${cur.boss?`<div class="hearts" role="img" aria-label="${cur.lives} Leben">${'❤️'.repeat(cur.lives)}${'🖤'.repeat(cur.max-cur.lives)}</div>`:''}
   <div class="q">${g.q}</div>${inp}
-  <div class="row"><button id="chk">Prüfen</button>${cur.boss?'':'<button class="sec" id="solb">Lösung zeigen</button>'}<button class="sec" onclick="home()">Themen</button></div>
+  <div class="row"><button id="chk">Prüfen</button>${cur.boss?'':'<button class="sec" id="solb">Lösung zeigen</button>'}${S.joker>0&&(g.choices||g.fields&&g.fields.some(f=>'a' in f))?`<button class="sec" id="jok">🃏 Joker (${S.joker})</button>`:''}<button class="sec" onclick="home()">Themen</button></div>
   <div class="fb" id="fb" role="status"></div><div id="sol"></div></div>`);
   document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ch').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed','false')});b.classList.add('sel');b.setAttribute('aria-pressed','true');cur.sel=+b.dataset.i});
   const svg=$('gz');if(svg)svg.onclick=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse()),o=svg.viewBox.baseVal.width/2;
     mark(Math.round((q.x-o)/30),Math.round((o-q.y)/30))};
   if(svg)svg.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!d)return;e.preventDefault();const c=cur.click||[0,0];mark(c[0]+d[0],c[1]+d[1])};
-  $('chk').onclick=check;if($('solb'))$('solb').onclick=()=>finish(false);
+  $('chk').onclick=check;if($('jok'))$('jok').onclick=useJoker;if($('solb'))$('solb').onclick=()=>finish(false);
   const f=document.querySelector('.fields input');if(f)f.focus();
 }
 function mark(x,y){const o=$('gz').viewBox.baseVal.width/2,R=o/30-1,m=$('gzm');x=Math.max(-R,Math.min(R,x));y=Math.max(-R,Math.min(R,y));cur.click=[x,y];
   m.setAttribute('cx',o+x*30);m.setAttribute('cy',o-y*30);m.setAttribute('visibility','visible');$('gzs').textContent='Gewählt: '+x+(y<0?' − ':' + ')+Math.abs(y)+'i'}
+const jokerFields=()=>cur.g.fields.map((f,i)=>[f,document.querySelector(`.fields input[data-i="${i}"]`)]).filter(([f,el])=>'a' in f&&!el.readOnly&&!close(parseNum(el.value),f.a,f.mod,f.tol));
+const jokerWrong=()=>[...document.querySelectorAll('.ch')].filter(b=>+b.dataset.i!==cur.g.correct&&!b.disabled);
+function jokerFits(){return !cur.done&&(cur.g.choices?jokerWrong().length>0:cur.g.fields?jokerFields().length>0:false)}
+function useJoker(){if(!S.joker||!jokerFits())return;
+  if(cur.g.choices){const w=shuffle(jokerWrong());w.slice(0,Math.max(1,Math.floor(w.length/2))).forEach(b=>{b.disabled=true;b.classList.add('gone');b.classList.remove('sel');b.setAttribute('aria-pressed','false');if(cur.sel===+b.dataset.i)cur.sel=null})}
+  else{const [f,el]=jokerFields()[0];el.value=String(Math.round(f.a*1000)/1000).replace('.',',');el.readOnly=true;el.classList.add('given')}
+  S.joker--;cur.tries=Math.max(cur.tries,1);save();hud();   // Joker-Treffer zählt wie zweiter Versuch: halbe XP
+  const b=$('jok');if(S.joker>0&&jokerFits())b.textContent=`🃏 Joker (${S.joker})`;else{b.remove();$('chk').focus()}
+  $('fb').className='fb ok';$('fb').textContent=cur.g.choices?'🃏 Joker eingesetzt: falsche Antworten ausgeblendet.':'🃏 Joker eingesetzt: ein Wert ist eingetragen.'}
 function correct(g){
   if(g.fields){const v=[...document.querySelectorAll('.fields input')].map(i=>parseNum(i.value));if(v.some(isNaN))return null;
     return g.check?g.check(v):g.fields.every((f,i)=>close(v[i],f.a,f.mod,f.tol))}
@@ -221,11 +243,11 @@ function check(){
     fb.className='fb ok';fb.innerHTML=`<b>Richtig!</b> +${gain} XP ${S.streak>=3?'· Serie '+S.streak+' 🔥':''}`;finish(true)}
   else{S.streak=0;save();hud();$('qc').classList.remove('shake');void $('qc').offsetWidth;$('qc').classList.add('shake');
     fb.className='fb bad';
-    if(cur.boss){cur.lives--;const h=$('qc').querySelector('.hearts');h.setAttribute('aria-label',cur.lives+' Leben');h.innerHTML='❤️'.repeat(cur.lives)+'<span class="broke">💔</span>'+'🖤'.repeat(2-cur.lives);fb.innerHTML='<b>Leider falsch.</b> −1 ❤️';finish(false)}
+    if(cur.boss){cur.lives--;const h=$('qc').querySelector('.hearts');h.setAttribute('aria-label',cur.lives+' Leben');h.innerHTML='❤️'.repeat(cur.lives)+'<span class="broke">💔</span>'+'🖤'.repeat(cur.max-1-cur.lives);fb.innerHTML='<b>Leider falsch.</b> −1 ❤️';finish(false)}
     else if(cur.tries>=2){fb.innerHTML='<b>Nicht ganz.</b> Schau dir den Lösungsweg an:';finish(false)}
     else fb.innerHTML='<b>Noch nicht richtig.</b> Versuch es nochmal oder lass dir die Lösung zeigen.'}
 }
-function finish(){cur.done=true;const s=$('sol');s.className='sol';s.innerHTML='<b>Lösungsweg:</b><br>'+cur.g.sol;tex(s);hud();$('chk').textContent='Weiter ➜';if($('solb'))$('solb').remove();$('chk').focus()}
+function finish(){cur.done=true;const s=$('sol');s.className='sol';s.innerHTML='<b>Lösungsweg:</b><br>'+cur.g.sol;tex(s);hud();$('chk').textContent='Weiter ➜';if($('solb'))$('solb').remove();if($('jok'))$('jok').remove();$('chk').focus()}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&cur&&$('chk')&&!e.target.closest('button,summary,a')){e.preventDefault();check()}});
 addEventListener('load',subjects);   // nach dem Neuladen immer auf der Startseite (Fachauswahl)
 </script>
