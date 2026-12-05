@@ -26,7 +26,7 @@ header h1 button{background:none;color:inherit;font-size:inherit;font-weight:inh
 main{max-width:860px;margin:0 auto;padding:1rem}
 main:focus{outline:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
-.card{background:var(--card);border-radius:16px;padding:1.1rem;box-shadow:0 2px 10px rgba(60,40,150,.08)}
+.card{background:var(--card);border-radius:16px;padding:1.1rem;overflow-wrap:break-word;hyphens:auto;box-shadow:0 2px 10px rgba(60,40,150,.08)}
 .topic .emo{font-size:2rem}
 .topic h3{margin:.2rem 0}
 .stars{color:var(--gold);font-size:1.2rem;letter-spacing:2px}
@@ -71,8 +71,16 @@ button:active{transform:translateY(0) scale(.97);box-shadow:none}
 .fields input:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--soft2)}
 svg.gauss circle{transition:cx .15s,cy .15s}
 details[open]>.sol{animation:rise .3s ease-out}
+@keyframes sel{50%{transform:scale(1.04)}}
+.choices button.sel{animation:sel .25s ease-out}
+@keyframes broke{0%{transform:scale(1)}35%{transform:scale(1.5)}55%{transform:scale(1.5) rotate(-14deg)}75%{transform:scale(1.5) rotate(10deg)}100%{transform:scale(1)}}
+.hearts .broke{display:inline-block;animation:broke .7s ease-out}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-20px) scale(.9)}12%,85%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-10px)}}
+.toast{position:fixed;top:4.2rem;left:50%;transform:translateX(-50%);z-index:10;background:var(--gold);color:#22223b;font-weight:700;padding:.6rem 1.2rem;border-radius:99px;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:toast 2.6s ease-out forwards}
+#lvl.bump{animation:bump .4s,glow .9s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.conf{display:none}}
-table.h{border-collapse:collapse;margin:.5rem 0}
+table.h{border-collapse:collapse;margin:.5rem 0;display:block;max-width:100%;overflow-x:auto;position:relative}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:.15rem 0;position:relative}   /* lange Formeln scrollen in der Karte statt die Seite zu verbreitern */
 table.h td{border:1px solid var(--line);padding:.2rem .6rem;text-align:center}
 svg.gauss{max-width:100%;touch-action:manipulation;cursor:crosshair;background:var(--plane);border-radius:10px}
 .theory h3{color:var(--acc);margin-bottom:.2rem}.theory h4{margin:.9rem 0 .2rem}.theory li{margin:.15rem 0}
@@ -135,10 +143,13 @@ let saved={};try{saved=JSON.parse(localStorage.getItem('mq'))||{}}catch(e){}   /
 const S=Object.assign({xp:0,streak:0,boss:0,t:{},f:''},saved);
 const save=()=>{try{localStorage.setItem('mq',JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
-const tex=el=>window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+const tex=el=>{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  el.querySelectorAll('.katex-display,table.h').forEach(x=>{if(x.scrollWidth>x.clientWidth)x.tabIndex=0})};   // breite Formel/Tabelle: per Tastatur scrollbar
 const stars=n=>n>=30?'★★★':n>=15?'★★☆':n>=5?'★☆☆':'☆☆☆';
 function toggleTheme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('mq-theme',t)}catch(e){}hud()}
-function hud(){$('theme').textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙';$('lvl').textContent='Level '+(Math.floor(S.xp/100)+1);$('xpbar').style.width=(S.xp%100)+'%';if($('xp').textContent!==S.xp+' XP'&&$('xp').textContent){$('xp').classList.remove('bump');void $('xp').offsetWidth;$('xp').classList.add('bump')}$('xp').textContent=S.xp+' XP';$('streak').textContent='🔥 '+S.streak}
+const bump=(id,t)=>{const e=$(id),o=e.textContent;if(o&&o!==t){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}e.textContent=t;return o};
+function hud(){$('theme').textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙';const lv='Level '+(Math.floor(S.xp/100)+1),o=bump('lvl',lv);if(o&&o!==lv)toast('⬆️ '+lv+' erreicht!');$('xpbar').style.width=(S.xp%100)+'%';bump('xp',S.xp+' XP');bump('streak','🔥 '+S.streak)}
+function toast(t){const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
 function confetti(){for(let i=0;i<18;i++){const e=document.createElement('span');e.className='conf';e.textContent=pick(['🎉','⭐','✨','🧮','💜']);e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),1700)}}
 function show(html){const a=$('app'),lost=!a.contains(document.activeElement)||document.activeElement===document.body;a.innerHTML=html;tex(a);hud();scrollTo(0,0);if(lost||!a.contains(document.activeElement))a.focus({preventScroll:true})}
 
@@ -193,7 +204,7 @@ function check(){
     fb.className='fb ok';fb.innerHTML=`<b>Richtig!</b> +${gain} XP ${S.streak>=3?'· Serie '+S.streak+' 🔥':''}`;finish(true)}
   else{S.streak=0;save();hud();$('qc').classList.remove('shake');void $('qc').offsetWidth;$('qc').classList.add('shake');
     fb.className='fb bad';
-    if(cur.boss){cur.lives--;fb.innerHTML='<b>Leider falsch.</b> −1 ❤️';finish(false)}
+    if(cur.boss){cur.lives--;const h=$('qc').querySelector('.hearts');h.setAttribute('aria-label',cur.lives+' Leben');h.innerHTML='❤️'.repeat(cur.lives)+'<span class="broke">💔</span>'+'🖤'.repeat(2-cur.lives);fb.innerHTML='<b>Leider falsch.</b> −1 ❤️';finish(false)}
     else if(cur.tries>=2){fb.innerHTML='<b>Nicht ganz.</b> Schau dir den Lösungsweg an:';finish(false)}
     else fb.innerHTML='<b>Noch nicht richtig.</b> Versuch es nochmal oder lass dir die Lösung zeigen.'}
 }
@@ -201,9 +212,9 @@ function finish(){cur.done=true;const s=$('sol');s.className='sol';s.innerHTML='
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&cur&&$('chk')&&!e.target.closest('button,summary,a')){e.preventDefault();check()}});
 addEventListener('load',subjects);   // nach dem Neuladen immer auf der Startseite (Fachauswahl)
 </script>
-<script src="mathe.js?v=4"></script>
-<script src="bwl.js?v=4"></script>
-<script src="bau.js?v=4"></script>
-<script src="fm.js?v=4"></script>
+<script src="mathe.js?v=5"></script>
+<script src="bwl.js?v=5"></script>
+<script src="bau.js?v=5"></script>
+<script src="fm.js?v=5"></script>
 </body>
 </html>

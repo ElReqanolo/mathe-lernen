@@ -10,6 +10,7 @@ const {chromium}=require('playwright');
       if(g.fields&&g.fields.some(f=>'a' in f&&(!isFinite(f.a)||!close(f.a,f.a,f.mod))))bad.push(k+': NaN answer');
       d.innerHTML=g.q+'<hr>'+g.sol;tex(d);
       const e=d.querySelector('.katex-error');if(e){bad.push(k+': '+e.title+' | '+e.textContent.slice(0,120));break}
+      if(!String(g.sol||'').trim())bad.push(k+': Lösungsweg leer');
       if(g.choices&&(!(g.correct>=0)||new Set(g.choices).size!==g.choices.length))bad.push(k+': MC kaputt '+g.q.slice(0,80));
       if(/undefined|NaN/.test(d.textContent))bad.push(k+': undefined/NaN in text '+d.textContent.slice(0,150));}
     const ALL=Object.values(SUBJ).flatMap(f=>f.topics());
