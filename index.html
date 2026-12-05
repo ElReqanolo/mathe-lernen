@@ -75,7 +75,7 @@ details[open]>.sol{animation:rise .3s ease-out}
 table.h{border-collapse:collapse;margin:.5rem 0}
 table.h td{border:1px solid var(--line);padding:.2rem .6rem;text-align:center}
 svg.gauss{max-width:100%;touch-action:manipulation;cursor:crosshair;background:var(--plane);border-radius:10px}
-.theory h3{color:var(--acc);margin-bottom:.2rem}
+.theory h3{color:var(--acc);margin-bottom:.2rem}.theory h4{margin:.9rem 0 .2rem}.theory li{margin:.15rem 0}
 table.fs td{text-align:left}table.fs td:first-child{color:var(--mut)}
 .pkq{padding:.6rem 0;border-top:1px solid var(--grid)}.pkq summary{cursor:pointer;color:var(--acc);font-weight:600;margin-top:.4rem}.pkb.sel{background:var(--pri);color:#fff}
 .hearts{font-size:1.3rem}
@@ -145,13 +145,14 @@ function show(html){const a=$('app'),lost=!a.contains(document.activeElement)||d
 const fach=()=>SUBJ[S.f]||SUBJ.mathe, recK=()=>({mathe:'boss',bwl:'bossBwl'})[S.f]||'boss_'+S.f;
 function subjects(){cur=null;$('brand').textContent='🎓 Lern-Quest';show(`<h2 class="sr">Fächer</h2><p>Welches Fach willst du lernen? XP, Level und Serie zählen fächerübergreifend.</p><div class="grid">${Object.entries(SUBJ).map(([k,f])=>{const T=f.topics(),ok=T.reduce((n,t)=>n+((S.t[t.id]||{}).ok||0),0),full=T.filter(t=>((S.t[t.id]||{}).ok||0)>=30).length;
  return`<div class="card topic"><div class="emo">${f.emo}</div><h3>${f.name}</h3><div class="mut">${f.desc}</div><p>${T.length} Themen · ${ok} richtig gelöst<br><span class="stars">★</span> ${full} von ${T.length} Themen gemeistert</p><div class="row"><button onclick="S.f='${k}';save();home()">Lernen</button></div></div>`}).join('')}</div>`)}
-function home(){if(!SUBJ[S.f])return subjects();cur=null;const F=fach(),T=F.topics();$('brand').textContent=F.emo+' '+(F.short||F.name)+'-Quest';show(`<h2 class="sr">${F.name}: Themen</h2><div class="row" style="margin-top:0"><button class="sec" onclick="subjects()">← Fach wechseln</button>${T.some(t=>t.formeln)?'<button class="sec" onclick="formeln()">📋 Formelsammlung</button>':''}</div><p>Wähle ein Thema – lies den <b>Spickzettel</b> und sammle XP beim <b>Üben</b>. Für ⭐ brauchst du 5 / 15 / 30 richtige Antworten.</p>
+function home(){if(!SUBJ[S.f])return subjects();cur=null;const F=fach(),T=F.topics();$('brand').textContent=F.emo+' '+(F.short||F.name)+'-Quest';show(`<h2 class="sr">${F.name}: Themen</h2><div class="row" style="margin-top:0"><button class="sec" onclick="subjects()">← Fach wechseln</button>${T.some(t=>t.formeln)?'<button class="sec" onclick="formeln()">📋 Formelsammlung</button>':''}</div><p>Wähle ein Thema – lies zuerst die <b>Erklärung</b> (wie die Aufgaben gehen und warum), dann sammle XP beim <b>Üben</b>. <b>Spickzettel</b> und <b>Formeln</b> sind zum Nachschlagen. Für ⭐ brauchst du 5 / 15 / 30 richtige Antworten.</p>
 <div class="card" style="margin-bottom:1rem;background:linear-gradient(135deg,#6c4cf5,#a34cf5);color:#fff"><h3 style="margin:.2rem 0">👾 Boss-Kampf</h3>10 gemischte Aufgaben, 3 Leben. Rekord: <b>${S[recK()]||0}</b><div class="row"><button class="sec" onclick="start(null)">Kampf starten</button></div></div>
 ${F.card||''}
-<div class="grid">${T.map(t=>{const st=S.t[t.id]||{ok:0};return`<div class="card topic"><div class="emo">${t.emo}</div><h3>${t.name}</h3><div class="stars" aria-label="${st.ok} richtig">${stars(st.ok)}</div><div class="mut">${st.ok} richtig gelöst</div><div class="row"><button onclick="start('${t.id}')">Üben</button><button class="sec" onclick="theory('${t.id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${t.id}')">Formeln</button>`:''}</div></div>`}).join('')}</div>
+<div class="grid">${T.map(t=>{const st=S.t[t.id]||{ok:0};return`<div class="card topic"><div class="emo">${t.emo}</div><h3>${t.name}</h3><div class="stars" aria-label="${st.ok} richtig">${stars(st.ok)}</div><div class="mut">${st.ok} richtig gelöst</div><div class="row"><button onclick="lern('${t.id}')">📖 Erklärung</button><button onclick="start('${t.id}')">Üben</button><button class="sec" onclick="theory('${t.id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${t.id}')">Formeln</button>`:''}</div></div>`}).join('')}</div>
 <p class="mut">${F.hint||''}</p>`)}
 function theory(id){const t=fach().topics().find(x=>x.id===id);show(`<div class="card theory"><div class="tag">${t.emo} Spickzettel</div><h2>${t.name}</h2>${t.theory}<div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="home()">Zurück</button></div></div>`)}
 
+function lern(id){const t=fach().topics().find(x=>x.id===id);show(`<div class="card theory"><div class="tag">${t.emo} Erklärung</div><h2>${t.name}</h2>${t.lern}<div class="row"><button onclick="start('${id}')">Jetzt üben</button><button class="sec" onclick="theory('${id}')">Spickzettel</button>${t.formeln?`<button class="sec" onclick="formeln('${id}')">Formeln</button>`:''}<button class="sec" onclick="home()">Zurück</button></div></div>`)}
 function formeln(id){const T=fach().topics().filter(t=>t.formeln&&(!id||t.id===id));show(`<div class="card theory"><div class="tag">📋 Formelsammlung</div><h2>${id?T[0].name:fach().name}</h2>${T.map(t=>(id?'':`<h3>${t.emo} ${t.name}</h3>`)+t.formeln).join('')}<div class="row">${id?`<button onclick="start('${id}')">Jetzt üben</button>`:''}<button class="sec" onclick="home()">Zurück</button></div></div>`)}
 
 let cur=null;
@@ -200,9 +201,9 @@ function finish(){cur.done=true;const s=$('sol');s.className='sol';s.innerHTML='
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&cur&&$('chk')&&!e.target.closest('button,summary,a')){e.preventDefault();check()}});
 addEventListener('load',subjects);   // nach dem Neuladen immer auf der Startseite (Fachauswahl)
 </script>
-<script src="mathe.js?v=3"></script>
-<script src="bwl.js?v=3"></script>
-<script src="bau.js?v=3"></script>
-<script src="fm.js?v=3"></script>
+<script src="mathe.js?v=4"></script>
+<script src="bwl.js?v=4"></script>
+<script src="bau.js?v=4"></script>
+<script src="fm.js?v=4"></script>
 </body>
 </html>

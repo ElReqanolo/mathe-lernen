@@ -218,3 +218,100 @@ Pflichten: FRM Organisationspflichten · FPM rechtskonforme Delegation · FOM Be
 SUBJ.fm={emo:'🏢',name:'Facility Management',short:'FM',desc:'FM1 Grundlagen: Definitionen, Berufsbild, FM vs. GM, Leistungs- & Funktionsmodell, DIN 32736 …',topics:()=>FM_TOPICS,
   card:`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">🎯 Die Modelle aus FM1</h3>Die Kernmodelle der Grundlagen: <b>Leistungsmodell</b> und <b>Funktionsmodell</b> (RealFM), <b>Abgrenzung FM – GM</b>, <b>Phasen I–III</b> (GEFMA 650-2) und die <b>Servicegliederung</b> nach DIN 32736 / DIN EN 15221.<div class="row"><button onclick="start('f_lm')">Leistungsmodell</button><button onclick="start('f_fun')">Funktionsmodell</button><button onclick="start('f_gm')">FM vs. GM</button><button onclick="start('f_din')">DIN 32736</button></div></div>`,
   hint:'Alle FM-Aufgaben sind Auswahlfragen – die Zuordnungsaufgaben werden bei jedem Durchgang neu gemischt.'};
+
+// ---------- Erklärungen: wie man die Aufgaben eines Themas löst und warum ----------
+Object.entries({
+f_def:`
+<h3>🎯 Worum geht's – und wozu?</h3>Facility Management (FM) sorgt dafür, dass das <b>Kerngeschäft</b> eines Unternehmens (z. B. Autos bauen, Patienten behandeln) ungestört und produktiv laufen kann: mit passenden Räumen, funktionierender Technik und Services wie Reinigung oder Catering. FM ist <b>mehr als Hausmeister</b> – es ist Management.
+<h3>🛠️ Die drei Definitionen auseinanderhalten</h3>Achte auf die <b>Schlüsselwörter</b>:<ul>
+<li><b>ISO 41001</b>: „<b>Menschen, Orte und Prozesse</b> integrieren“ – Lebensqualität und Produktivität.</li>
+<li><b>DIN EN 15221-1</b>: „Integration von <b>Prozessen</b> … vereinbarte Leistungen … <b>Effektivität der Hauptaktivitäten</b>“.</li>
+<li><b>GEFMA 650-2</b>: „<b>Leiten und Lenken</b> von <b>Facility Prozessen</b> im Rahmen eines FM-Systems“.</li></ul>
+Und die Falle: „technisches, kaufmännisches und infrastrukturelles Management von Immobilien“ ist laut Vorlesung <b>falsch</b> – das beschreibt nur operative Gebäudedienste, nicht die Steuerung im Sinne des Kerngeschäfts.
+<h3>🛠️ Leistungen zuordnen (Zuordnungsaufgabe)</h3>Frag: <b>Geht es um Räume und Technik – oder um Menschen und Abläufe?</b><ul><li>Flächen bereitstellen, Arbeitsplätze ausstatten, Technik funktionsfähig halten, Sauberkeit → <b>Fläche & Infrastruktur</b></li><li>Arbeitsschutz, Sicherheit, Büroservices, Verpflegung, IT/Kommunikation, Logistik → <b>Mensch & Organisation</b></li></ul>
+<h3>🧠 Warum Outsourcing?</h3>Nur wenn ein Dienstleister <b>gleiche Qualität billiger</b> oder <b>bessere (benötigte) Qualität zum gleichen Preis</b> liefert. Sonst bringt es nichts.
+<h3>🧠 Merksatz</h3>FM = Management aller Prozesse, die <b>nicht</b> Kernprozesse sind, aber das Kerngeschäft unterstützen. Management heißt dabei vor allem: <b>Veränderungen beherrschen</b>.`,
+
+f_beruf:`
+<h3>🎯 Worum geht's – und wozu?</h3>Facility Manager arbeiten an unterschiedlichen Stellen und auf unterschiedlichen Ebenen. Die Aufgaben fragen meist: <b>Wo arbeitet diese Person?</b> und <b>auf welcher Ebene?</b>
+<h3>🛠️ Einsatzbereich erkennen – für wen arbeitet er?</h3><ul>
+<li>Für das Unternehmen, das das Gebäude <b>selbst nutzt</b> (Bank, Klinik) und Anforderungen des Kerngeschäfts definiert → <b>beim Nutzer</b>.</li>
+<li>Für den <b>Eigentümer</b>, damit Objekte vermietet, ausgelastet und rentabel sind → <b>beim Immobilienverwalter</b>.</li>
+<li>Für eine Firma, die FM-Leistungen <b>verkauft</b> (Objektmanager, Kalkulation, Einsatzplanung) → <b>beim FM-Dienstleister</b>. Achtung: Die Gesamtverantwortung für Anforderungen und Controlling bleibt beim <b>Auftraggeber</b>.</li></ul>
+<h3>🛠️ Verantwortungsebene erkennen</h3>Frag: <b>Wird entschieden, gesteuert oder ausgeführt?</b><ul>
+<li>Unternehmensweite Vorgaben, Standards, Personal, Gesetze, Geschäftsleitung → <b>strategisch</b></li>
+<li>Planen, organisieren, steuern, kontrollieren, Dienstleister führen – aber <b>nicht selbst ausführen</b> → <b>taktisch</b></li>
+<li>Selbst reinigen, Winterdienst, Catering, Instandhaltung → <b>operativ</b></li></ul>
+<h3>🧠 Interaktionsmodell</h3>Drei Rollen: <b>Auftraggebende</b> beschaffen die Leistung, <b>Dienstleistende</b> erbringen sie, <b>Nutzende</b> beziehen sie – und das sind <b>alle</b>, die im Gebäude sind (auch Besucher).
+<h3>🧠 Abgrenzung zu Architekten & Ingenieuren</h3>Die planen und bauen selbst. Der Facility Manager <b>plant, koordiniert, steuert, kontrolliert und beauftragt</b> deren Leistungen – er ist der Dirigent, nicht der Musiker.
+<h3>🧠 Kompetenzen</h3>Fach-, Sozial-, Methoden- und Selbstkompetenz. FM bleibt trotz Digitalisierung ein „<b>People Business</b>“, weil Kommunikation und Kundenorientierung entscheidend sind.`,
+
+f_modell:`
+<h3>🎯 Worum geht's – und wozu?</h3>Das FM-Modell der DIN EN 15221 zeigt, wie <b>Kerngeschäft</b> und <b>FM</b> zusammenarbeiten: Das Kerngeschäft löst einen Bedarf aus (mehr Fläche, neue Services), das FM erfüllt ihn – auf drei Ebenen.
+<h3>🧠 Zwei Richtungen</h3><ul><li><b>Top-down</b> (Planung): Von der Strategie über die Taktik zur operativen Ausführung – „von oben werden Vorgaben gemacht“.</li><li><b>Bottom-up</b> (Serviceplanung): Von unten kommen Daten über Zustand und Nutzerwünsche zurück – „unten weiß man, was gebraucht wird“.</li></ul>
+<h3>🛠️ Aussagen den Ebenen zuordnen</h3>Frag: <b>Wie weit reicht die Entscheidung?</b><ul>
+<li><b>Strategisch</b>: Grundsatzentscheidungen fürs ganze Unternehmen – Standards für Flächen und Services, Personalkapazität, Flexibilität, Risikoanalyse, Auswirkungen kontrollieren.</li>
+<li><b>Taktisch</b>: Strategie in Projekte und Vereinbarungen übersetzen – Dienstleister und FM-Team führen, Budgets und Richtlinien vermitteln, Ressourcen planen, Qualität und Risiken ermitteln.</li>
+<li><b>Operativ</b>: Serviceaufträge annehmen, Leistungen erbringen, Daten zum Zustand erheben.</li></ul>
+<h3>🧠 Warum ändert sich ständig etwas?</h3>Zyklen (Wirtschaft, Politik, Klima, Organisation, Produkt, Lebens-, Markt-, Vertragszyklus) erzeugen Veränderungen. Kerngeschäft und FM müssen beide flexibel genug sein, sie mitzumachen.`,
+
+f_hist:`
+<h3>🎯 Worum geht's – und wozu?</h3>FM ist schrittweise aus einfachen Gebäudediensten entstanden. Die Entwicklung (GEFMA 650-2) zeigt, was FM heute ausmacht: Der Fortschritt lag im <b>Management</b>, nicht in neuen Tätigkeiten.
+<h3>🛠️ Phase I, II oder III? – Was fordert der Auftraggeber?</h3><ul>
+<li><b>Dienste</b> („Putz bitte das Büro“): einzelne Tätigkeiten, keine Planung, kein Reporting → <b>Phase I – Gebäudedienste</b>.</li>
+<li><b>Resultate</b> („Das Büro soll sauber sein“): definierte Leistungen, Transparenz, Planbarkeit, Kostensenkung → <b>Phase II – Gebäudemanagement</b> (operatives Management).</li>
+<li><b>Problemlösungen</b> („Unterstütze unser Kerngeschäft optimal“): Ziele, Standards, Strategien, über den ganzen Lebenszyklus → <b>Phase III – Facility Management</b> (normatives + strategisches Management).</li></ul>
+<h3>🛠️ Facility oder Service?</h3>Frag: <b>Ist es ein Ding oder eine Tätigkeit?</b> Gebäude, Anlagen, Geräte, Energie, Software → <b>Facilities</b>. Reinigen, Transportieren, Sichern, Beraten → <b>Services</b>. Beide wirken im <b>Facility Prozess</b> zusammen; das Ergebnis ist ein <b>Facility Produkt</b> (z. B. Sauberkeit, Verfügbarkeit).<br>Kausalkette: Reinigen (Prozess) → Sauberkeit (Produkt) → Zufriedenheit (Nutzen).
+<h3>🛠️ Lebenszyklus der Immobilie – als Geschichte</h3>Idee haben (<b>Konzeption</b>) → <b>planen</b> → bauen (<b>Errichtung</b>) → verkaufen/vermieten (<b>Vermarktung</b>) → jemand übernimmt es (<b>Beschaffung</b>) → <b>Betrieb & Nutzung</b> (längste Phase) → <b>Umbau & Sanierung</b> → <b>Leerstand</b> → <b>Verwertung</b> (Abriss/Verkauf).
+<h3>🧠 Prozesse</h3>Porter: FM gehört zu den <b>unterstützenden</b> (sekundären) Aktivitäten. 3-Teilung im Qualitätsmanagement: Führungs-, Kern-, unterstützende Prozesse. Prozesse + ihr Management = <b>FM-System</b>.`,
+
+f_gm:`
+<h3>🎯 Worum geht's – und wozu?</h3>„Facility Management“ und „Gebäudemanagement“ werden oft verwechselt. GEFMA 650-2 grenzt sie klar ab: <b>GM ist der operative Teil</b> des FM.
+<h3>🧠 Zwei Unterschiede – Zeit und Organisation</h3><ol><li><b>Zeithorizont</b>: FM umfasst <b>alle Lebenszyklusphasen</b> (schon ab der Planung), GM nur die Nutzungsphase.</li><li><b>Organisationshorizont</b>: FM umfasst auch die <b>normative und strategische</b> Führung, GM nur die operative.</li></ol>
+<h3>🛠️ Aufgabe einer Ebene zuordnen</h3>Gehe die Ebenen von oben nach unten durch:<ul>
+<li>Oberste Unternehmensentscheidungen, jährliches FM-Budget → <b>Unternehmenspolitik</b> – weder FM noch GM.</li>
+<li>Vorgaben und Rahmen für das FM: Leistungsstandards, Service Levels, Eigen- oder Fremdleistung → <b>normative Führung</b> – nur FM.</li>
+<li>Strategien, Methoden, CAFM einführen, Controlling → <b>strategische Führung</b> – nur FM.</li>
+<li>Objektbezogen planen und steuern, Reporting, Qualitätssicherung, Leistungen erbringen → <b>operativ</b> – FM <b>und</b> GM.</li></ul>
+Typische Leistungsgrenze zwischen Auftraggeber und Dienstleister: zwischen strategischer und operativer Führung – die Strategie gibt man nicht aus der Hand.
+<h3>🧠 Gebäudemanagement aufgebaut</h3>Drei Säulen <b>TGM</b> (technisch), <b>IGM</b> (infrastrukturell), <b>KGM</b> (kaufmännisch) auf dem Fundament <b>Flächenmanagement</b>.
+<h3>🛠️ Minimal- oder Maximalprinzip?</h3>Wie in der BWL: Nutzen <b>vorgegeben</b>, Kosten minimieren → Minimalprinzip. Kosten <b>vorgegeben</b>, Nutzen maximieren → Maximalprinzip.`,
+
+f_lm:`
+<h3>🎯 Worum geht's – und wozu?</h3>Das Leistungsmodell (RealFM) beschreibt <b>WAS</b> bei jeder Dienstleistung zu tun ist – egal ob Reinigung, Wartung oder Catering. (Das Funktionsmodell beschreibt dagegen <b>WER</b> verantwortlich ist.)
+<h3>🛠️ Phase bestimmen – welche Frage wird beantwortet?</h3><ul>
+<li><b>Was, wie viel, wann</b> wird gebraucht? Bedarf ermitteln, Anforderungen erfassen, in Ressourcen umsetzen, beschaffen → <b>Input-Phase</b>.</li>
+<li><b>Auf welche Art und Weise</b> wird geleistet? Vereinbaren, vorbereiten, erbringen, kontrollieren, abnehmen → <b>Leistungserbringungsphase</b>.</li>
+<li>War es gut? Was ändern? Analysieren, reflektieren, optimieren (auch: abbestellen) → <b>Output-Phase</b>.</li></ul>
+<h3>🛠️ Reihenfolge der Leistungserbringung – als Geschichte</h3>Erst schließt man einen groben Vertrag (<b>Rahmenvereinbarung</b>), richtet die Leistung ein (<b>Implementierung</b>), legt die Details fest (<b>Detailvereinbarung</b>), plant die Arbeit (<b>Arbeitsvorbereitung</b>), gibt sie frei (<b>Leistungsfreigabe</b> ⭐), führt sie aus (<b>Leistungserbringung</b>), prüft sie (<b>Leistungskontrolle</b>), schreibt sie auf (<b>Leistungsdokumentation</b>), nimmt sie ab (<b>Leistungsabnahme</b> ⭐), verwaltet sie (<b>Leistungsverwaltung</b>) und verbessert sie (<b>Leistungsverbesserung</b>).<br>⭐ = die beiden Meilensteine: Freigabe <b>vor</b> der Arbeit, Abnahme <b>nach</b> der Prüfung.
+<h3>🧠 Die beiden Schleifen</h3><ul><li>Kontrolle findet Mängel → zurück zur <b>Erbringung</b>: <b>Leistungskorrekturschleife</b> (kurz: nachbessern).</li><li>Verbesserung findet Optimierungsbedarf → zurück zur <b>Detailvereinbarung</b>: <b>Leistungsausführungs- und Optimierungsschleife</b> (lang: Vertrag anpassen).</li></ul>
+<h3>🧠 Leistungszyklus</h3>Feststellung → Planung → Ausführung → Abschluss → Entwicklung. Das Modell gilt nur für den <b>Betrieb</b>, läuft dauerhaft und vielfach parallel.`,
+
+f_fun:`
+<h3>🎯 Worum geht's – und wozu?</h3>Das Funktionsmodell (RealFM) klärt <b>WER</b> welche Verantwortung trägt. Es hat fünf Funktionen, die wie eine <b>Kaskade</b> aufeinander aufbauen: vier Managementebenen und darunter die Ausführung.
+<h3>🧠 Die Kaskade von oben nach unten</h3><table class="h"><tr><td><b>FRM</b> Resource</td><td>Hat das Unternehmen die <b>Ressourcen</b>, die es braucht? (Geld, Personal, Flächen …) – Organisationsverantwortung, kerngeschäftsbezogen</td></tr>
+<tr><td><b>FPM</b> Performance</td><td>Wird der <b>Bedarf</b> der Nutzer erfüllt? Definiert die SLAs – objekt<b>übergreifend</b></td></tr>
+<tr><td><b>FOM</b> Object</td><td>Läuft <b>dieses eine Objekt</b> richtig und rechtskonform? Betreiberpflichten – objekt<b>bezogen</b></td></tr>
+<tr><td><b>FSM</b> Services Mgmt</td><td>Wird <b>der Auftrag</b> erfüllt? Aus vielen Tätigkeiten entsteht das Werk – vertragsbezogen</td></tr>
+<tr><td><b>FS</b> Services</td><td><b>Ausführen</b> – keine Managementebene, Arbeitspflicht</td></tr></table>
+Eselsbrücke: <b>R-P-O-S-S</b> – vom Großen (Ressourcen des ganzen Unternehmens) zum Kleinen (eine Tätigkeit).
+<h3>🛠️ Funktion zu einem Merkmal finden</h3>Die Merkmale passen jeweils zur Ebene:<ul>
+<li><b>Bezugspunkt</b> wird von oben nach unten enger: kerngeschäftsbezogen → objektübergreifend → objektbezogen → vertragsbezogen → servicebezogen.</li>
+<li><b>Horizont</b> wird kürzer: Organisations-/Produktlebenszyklus → Bedarfszyklus → Objektlebenszyklus → Vereinbarungszyklus → Laufzeit der Disposition.</li>
+<li><b>Pflichten</b>: Organisationspflichten → rechtskonforme Delegation → Betreiberpflichten → gewerkebezogene Rechtskonformität → Arbeitspflicht.</li>
+<li><b>Übergabepunkt</b>: immer von der Ebene darüber: Kerngeschäft → FRM → FPM → FOM → FSM → FS.</li></ul>
+<h3>🧠 Gruppen</h3>Leistungs<b>vorgabe</b>: FRM · Leistungs<b>steuerung</b>: FPM und FOM · Leistungs<b>erbringung</b>: FSM und FS.<br>In der Immobilienwirtschaft heißt FRM „Portfolio & Asset Management“, FPM „Property Management“.`,
+
+f_din:`
+<h3>🎯 Worum geht's – und wozu?</h3>Damit alle über dieselben Leistungen reden, gliedern Normen die Facility Services. In der Klausur musst du eine Leistung der richtigen Gruppe zuordnen.
+<h3>🛠️ DIN 32736 – drei Gruppen, drei Fragen</h3><ul>
+<li><b>A – Technisch</b>: Geht es darum, dass <b>Anlagen funktionieren</b>? Bedienen, Inspizieren, Warten, Instandsetzen, Prüfen, Not- und Störungsdienst, Dokumentieren, Gewährleistung verfolgen.</li>
+<li><b>B – Infrastrukturell</b>: Ist es ein <b>Dienst für Menschen oder das Gebäude im Alltag</b>? Reinigung, Sicherheit, Catering, Post, Hausmeister, Winterdienst, Gärtner, Umzüge, Transport, Logistik, Ver- und Entsorgung, Flächenmanagement …</li>
+<li><b>C – Kaufmännisch</b>: Geht es um <b>Geld, Verträge oder Einkauf</b>? Vertragsmanagement, Objektbuchhaltung, Beschaffung, Controlling, Akquisition …</li></ul>
+Achtung, Fallen: <b>Flächenmanagement</b> ist B (infrastrukturell), <b>DV-Dienstleistungen</b> und <b>Telekommunikation</b> auch B. „Dokumentieren“ ist A (technische Anlagen).
+<h3>🛠️ DIN EN 15221 – für wen wird die Leistung erbracht?</h3><ul>
+<li>Für <b>Mensch und Organisation</b> (Mitarbeiter, Nutzer): Arbeitsplatzdienste, Empfang, Sicherheit, Logistik, Konferenzräume → <b>nutzungsorientiert</b>.</li>
+<li>Für das <b>Gebäude selbst</b> (die Infrastruktur): Betrieb der Technik, Wartung, Reinigung, Winterdienst, Umbau → <b>Property Services an der Infrastruktur</b>.</li>
+<li>Für <b>Vermieter/Eigentümer</b>: Nebenkostenabrechnung, Mieterbetreuung, Leerstand, Verwaltung → <b>eigentumsorientiert</b>.</li></ul>
+<h3>🧠 Zahlen</h3>DIN 32736: 10 technische, <b>19</b> infrastrukturelle, 7 kaufmännische Services.`,
+}).forEach(([id,h])=>FM_TOPICS.find(t=>t.id===id).lern=h);

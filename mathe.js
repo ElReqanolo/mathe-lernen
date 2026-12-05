@@ -230,3 +230,104 @@ function pkRate(k,v){S.pk=S.pk||{};S.pk[k]=v;save();const y=scrollY;klausur();sc
 SUBJ.mathe={emo:'🧮',name:'Mathe',desc:'LGS, Vektoren, Ebenen, Abstände, komplexe Zahlen, Polynome',topics:()=>TOPICS,
   get card(){return`<div class="card" style="margin-bottom:1rem"><h3 style="margin:.2rem 0">📝 Probeklausur HM1</h3>Die Aufgaben zu euren Themen mit Lösungsweg und Selbstbewertung. Stand: <b>${Object.values(S.pk||{}).reduce((x,y)=>x+y,0)} P</b><div class="row"><button onclick="klausur()">Zur Probeklausur</button></div></div>`},
   hint:'Eingaben: Dezimalzahlen mit Komma oder Punkt, Brüche (3/4), Wurzeln (sqrt(2) oder √2), π als pi.'};
+
+// ---------- Erklärungen: wie man die Aufgaben eines Themas löst und warum ----------
+Object.entries({
+lgs:`
+<h3>🎯 Worum geht's – und wozu?</h3>Ein lineares Gleichungssystem (LGS) sind mehrere Gleichungen, die <b>gleichzeitig</b> gelten sollen. Gesucht sind die Zahlen, die alle Gleichungen auf einmal erfüllen. Du brauchst das ständig: für Schnittpunkte von Geraden, für Ebenengleichungen und um Funktionen durch gegebene Punkte zu legen.
+<h3>🛠️ Aufgabe „Löse das LGS“ – Gauß-Verfahren</h3><ol>
+<li>Gleichungen untereinander schreiben (I, II, III).</li>
+<li>Mit Gleichung I die Variable $x$ aus II und III <b>herauswerfen</b>: passendes Vielfaches von I abziehen.</li>
+<li>Mit der neuen II die Variable $y$ aus III herauswerfen → <b>Stufenform</b> (unten steht nur noch eine Unbekannte).</li>
+<li>Von unten nach oben <b>rückwärts einsetzen</b>.</li>
+<li><b>Probe</b> in einer ursprünglichen Gleichung.</li></ol>
+<b>Warum darf man das?</b> Wer alle alten Gleichungen erfüllt, erfüllt auch ihre Summe oder Differenz – und umgekehrt. Die Lösungsmenge bleibt also gleich, die Gleichungen werden nur einfacher.
+<h4>✍️ Beispiel</h4>$$\\begin{aligned}x+y+z&=6\;\\text{(I)}\\\\2x+y-z&=1\;\\text{(II)}\\\\x-y+z&=2\;\\text{(III)}\\end{aligned}$$
+II − 2·I: $-y-3z=-11$ · III − I: $-2y=-4\\Rightarrow y=2$. Einsetzen: $-2-3z=-11\\Rightarrow z=3$. Aus I: $x=6-2-3=1$. Probe in II: $2+2-3=1$ ✓
+<h3>🛠️ Aufgabe „Wie viele Lösungen?“</h3>Schau dir die Stufenform Zeile für Zeile an:<ul>
+<li>Eine Zeile $0\;0\;0\\,|\\,5$ heißt $0=5$ → <b>Widerspruch, keine Lösung</b> (keine Zahl macht $0$ zu $5$).</li>
+<li>Eine Nullzeile $0\;0\;0\\,|\\,0$ heißt $0=0$ → sagt nichts aus. Dann gibt es weniger echte Gleichungen als Unbekannte → eine Unbekannte bleibt <b>frei wählbar</b> (Parameter $t$) → <b>unendlich viele</b> Lösungen.</li>
+<li>Sonst: jede Unbekannte ist festgelegt → <b>genau eine</b> Lösung.</li></ul>
+<h3>🛠️ Aufgabe „Parabel durch drei Punkte“ (Interpolation)</h3>Gesucht sind $a,b,c$ in $f(x)=ax^2+bx+c$. Jeder Punkt $(x|y)$ liefert eine Gleichung $a\\,x^2+b\\,x+c=y$ → drei Punkte, drei Gleichungen, drei Unbekannte → Gauß.
+<h4>✍️ Beispiel</h4>$P(0|1),Q(1|2),R(2|5)$: $c=1$, $a+b+c=2$, $4a+2b+c=5$. Mit $c=1$: $a+b=1$ und $4a+2b=4$ → $2a+b=2$ → $a=1,\\ b=0$. Also $f(x)=x^2+1$.<br>Tipp: Ein Punkt mit $x=0$ liefert sofort $c$.
+<h3>⚠️ Typische Fehler</h3><ul><li>Beim Abziehen die <b>rechte Seite</b> vergessen oder Vorzeichen falsch („minus minus“).</li><li>Nur die Variable eliminieren, aber die anderen Spalten nicht mitrechnen.</li><li>Keine Probe gemacht – sie kostet 20 Sekunden und findet fast jeden Rechenfehler.</li></ul>`,
+
+vek:`
+<h3>🎯 Worum geht's – und wozu?</h3>Ein Vektor ist eine <b>Verschiebung</b>: „so weit nach rechts, so weit nach hinten, so weit nach oben“. Damit beschreibst du Punkte, Strecken und Geraden im Raum. Fast alle späteren Themen (Ebenen, Abstände) bauen darauf auf.
+<h3>🛠️ Verbindungsvektor und Länge</h3>$\\vec{AB}=\\vec B-\\vec A$ – <b>„Spitze minus Fuß“</b>. Warum? Du willst wissen, wie man von A nach B kommt: Ziel minus Start.<br>Länge = Satz des Pythagoras im Raum: $|\\vec v|=\\sqrt{v_1^2+v_2^2+v_3^2}$.
+<h4>✍️ Beispiel</h4>$A(1|2|3)$, $B(4|6|3)$: $\\vec{AB}=\\begin{pmatrix}3\\\\4\\\\0\\end{pmatrix}$, $|\\vec{AB}|=\\sqrt{9+16+0}=5$.
+<h3>🛠️ Mittelpunkt und Schwerpunkt</h3>Einfach <b>Mittelwert</b> der Koordinaten bilden: Mittelpunkt = Summe von 2 Punkten durch 2, Schwerpunkt eines Dreiecks = Summe der 3 Ecken durch 3.<br>Beispiel: Mitte von $A(1|2|3)$ und $B(4|6|3)$ ist $M(2{,}5|4|3)$.
+<h3>🛠️ Punktprobe: Liegt Q auf der Geraden?</h3><ol><li>Punkt mit der Geraden gleichsetzen: $\\vec Q=\\vec P+t\\,\\vec r$.</li><li>Jede Zeile nach $t$ auflösen.</li><li>Kommt <b>überall dasselbe</b> $t$ heraus → Punkt liegt drauf. Sonst nicht.</li></ol>
+Warum? Jeder Punkt der Geraden entsteht durch <b>einen</b> Wert von $t$ – und der muss in allen drei Koordinaten gleichzeitig passen.<br>Beispiel: $g:\\vec x=\\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix}+t\\begin{pmatrix}2\\\\1\\\\-1\\end{pmatrix}$, $Q(5|2|0)$: $1+2t=5$, $t=2$, $2-t=0$ → jedes Mal $t=2$ ✓ Q liegt auf g.
+<h3>🛠️ Lage zweier Geraden – immer in dieser Reihenfolge</h3><ol>
+<li><b>Sind die Richtungsvektoren Vielfache</b> voneinander ($\\vec r_1=k\\cdot\\vec r_2$)? Dann zeigen beide Geraden in dieselbe Richtung.<ul><li>Stützpunkt von h liegt auf g (Punktprobe) → <b>identisch</b></li><li>sonst → <b>echt parallel</b></li></ul></li>
+<li><b>Nicht parallel:</b> Geraden gleichsetzen (mit <b>verschiedenen</b> Parametern $t$ und $s$!). Das gibt 3 Gleichungen mit 2 Unbekannten: Löse zwei davon, prüfe mit der dritten.<ul><li>dritte Gleichung passt → <b>schneidend</b> (Schnittpunkt: $t$ in g einsetzen)</li><li>passt nicht → <b>windschief</b></li></ul></li></ol>
+Warum gibt es „windschief“? In der Ebene schneiden sich nicht-parallele Geraden immer. Im Raum können sie aber aneinander <b>vorbeilaufen</b> – wie eine Straße und eine Brücke darüber.
+<h3>⚠️ Typische Fehler</h3><ul><li>„Fuß minus Spitze“ gerechnet → Vektor zeigt in die falsche Richtung.</li><li>Beim Gleichsetzen beide Parameter $t$ genannt – dann rechnest du Unsinn.</li><li>Nur zwei der drei Gleichungen geprüft und „schneidend“ gesagt, obwohl sie windschief sind.</li></ul>`,
+
+skal:`
+<h3>🎯 Worum geht's – und wozu?</h3>Das Skalarprodukt verrechnet zwei Vektoren zu <b>einer Zahl</b>. Diese Zahl verrät, wie sehr die Vektoren in dieselbe Richtung zeigen. Damit berechnest du <b>Winkel</b> und prüfst, ob etwas <b>senkrecht</b> steht – das brauchst du später für Normalenvektoren von Ebenen.
+<h3>🛠️ Skalarprodukt berechnen</h3>Komponenten paarweise multiplizieren und alles addieren: $\\vec a\\cdot\\vec b=a_1b_1+a_2b_2+a_3b_3$.<br>Beispiel: $\\begin{pmatrix}1\\\\2\\\\2\\end{pmatrix}\\cdot\\begin{pmatrix}2\\\\-1\\\\2\\end{pmatrix}=2-2+4=4$.<br>Vorzeichen deuten: <b>positiv</b> → spitzer Winkel, <b>null</b> → rechter Winkel, <b>negativ</b> → stumpfer Winkel.
+<h3>🛠️ Winkel zwischen zwei Vektoren</h3><ol><li>Skalarprodukt berechnen.</li><li>Beide Längen berechnen.</li><li>$\\cos\\alpha=\\dfrac{\\vec a\\cdot\\vec b}{|\\vec a|\\,|\\vec b|}$, dann $\\alpha=\\cos^{-1}(\\dots)$ – Taschenrechner auf <b>DEG</b>.</li></ol>
+Warum? Es gilt auch $\\vec a\\cdot\\vec b=|\\vec a|\\,|\\vec b|\\cos\\alpha$. Teilt man durch die Längen, bleibt nur noch der Kosinus des Winkels übrig.<br>Beispiel von oben: $|\\vec a|=\\sqrt{1+4+4}=3$, $|\\vec b|=\\sqrt{4+1+4}=3$ → $\\cos\\alpha=\\frac49$ → $\\alpha\\approx63{,}61°$.
+<h3>🛠️ Parameter so bestimmen, dass Vektoren senkrecht sind</h3>Senkrecht heißt $\\cos90°=0$, also <b>Skalarprodukt = 0</b>. Skalarprodukt mit der Unbekannten aufschreiben, gleich null setzen, nach ihr auflösen.<br>Beispiel: $\\begin{pmatrix}2\\\\1\\\\3\\end{pmatrix}\\cdot\\begin{pmatrix}a\\\\4\\\\-2\\end{pmatrix}=2a+4-6=0\\Rightarrow a=1$.
+<h3>⚠️ Typische Fehler</h3><ul><li>Taschenrechner im Bogenmaß (RAD) → Winkel wie 1,11 statt 63,6°.</li><li>Wurzel bei der Länge vergessen.</li><li>Innenwinkel im Dreieck bei A: Vektoren müssen <b>beide von A weg</b> zeigen ($\\vec{AB}$ und $\\vec{AC}$), sonst bekommst du den Außenwinkel.</li></ul>`,
+
+ebe:`
+<h3>🎯 Worum geht's – und wozu?</h3>Eine Ebene ist eine unendlich große, flache Fläche im Raum (Dach, Böschung, Wand). Am bequemsten rechnet man mit der <b>Koordinatenform</b> $n_1x_1+n_2x_2+n_3x_3=d$. Dafür braucht man einen <b>Normalenvektor</b> $\\vec n$, der senkrecht auf der Ebene steht – und den liefert das <b>Vektorprodukt</b>.
+<h3>🛠️ Vektorprodukt berechnen</h3>$$\\vec a\\times\\vec b=\\begin{pmatrix}a_2b_3-a_3b_2\\\\a_3b_1-a_1b_3\\\\a_1b_2-a_2b_1\\end{pmatrix}$$Merkhilfe: Für die 1. Zeile Zeile 1 abdecken und „über Kreuz“ rechnen (2·3 − 3·2); für die 2. Zeile mit 3 und 1, für die 3. mit 1 und 2.<br><b>Probe:</b> Das Ergebnis muss mit $\\vec a$ und $\\vec b$ Skalarprodukt 0 ergeben – denn es steht ja auf beiden senkrecht.
+<h4>✍️ Beispiel</h4>$\\begin{pmatrix}1\\\\2\\\\0\\end{pmatrix}\\times\\begin{pmatrix}2\\\\1\\\\1\\end{pmatrix}=\\begin{pmatrix}2\\cdot1-0\\cdot1\\\\0\\cdot2-1\\cdot1\\\\1\\cdot1-2\\cdot2\\end{pmatrix}=\\begin{pmatrix}2\\\\-1\\\\-3\\end{pmatrix}$. Probe: $2-2+0=0$ ✓, $4-1-3=0$ ✓
+<h3>🛠️ Ebene durch drei Punkte → Koordinatenform</h3><ol><li>Zwei Spannvektoren: $\\vec u=\\vec{AB}$, $\\vec v=\\vec{AC}$.</li><li>$\\vec n=\\vec u\\times\\vec v$.</li><li>$d$ berechnen, indem du einen Punkt einsetzt: $d=\\vec n\\cdot\\vec A$.</li><li>Probe mit B und C.</li></ol>
+Beispiel: $A(1|1|0),B(2|3|0),C(3|2|1)$: $\\vec u=\\begin{pmatrix}1\\\\2\\\\0\\end{pmatrix}$, $\\vec v=\\begin{pmatrix}2\\\\1\\\\1\\end{pmatrix}$, $\\vec n=\\begin{pmatrix}2\\\\-1\\\\-3\\end{pmatrix}$, $d=2-1-0=1$ → $E:\\ 2x_1-x_2-3x_3=1$. Probe C: $6-2-3=1$ ✓
+<h3>🛠️ Spurpunkte</h3>Ein Spurpunkt liegt auf einer Koordinatenachse, dort sind die <b>anderen beiden Koordinaten 0</b>. Also zwei Koordinaten null setzen und die dritte ausrechnen.<br>$2x_1-x_2-3x_3=6$: $S_1(3|0|0)$, $S_2(0|-6|0)$, $S_3(0|0|-2)$.
+<h3>🛠️ Lage Gerade – Ebene</h3>Gerade zeilenweise in die Koordinatenform einsetzen und nach $t$ auflösen:<ul><li>eindeutiges $t$ → <b>Schnittpunkt</b> (t in die Gerade einsetzen)</li><li>$t$ fällt weg und es bleibt etwas Falsches ($0=5$) → <b>parallel</b></li><li>$t$ fällt weg und es bleibt etwas Wahres ($0=0$) → Gerade <b>liegt in</b> der Ebene</li></ul>
+Schnelltest vorab: $\\vec n\\cdot\\vec r=0$ heißt, die Richtung der Geraden steht senkrecht auf $\\vec n$ – also läuft sie parallel zur Ebene.
+<h3>🛠️ Schnittgerade zweier Ebenen</h3>Die Schnittgerade liegt in beiden Ebenen, steht also auf <b>beiden</b> Normalenvektoren senkrecht → Richtung $\\vec n_1\\times\\vec n_2$.
+<h3>🛠️ Pyramidenvolumen</h3>$V=\\frac16|(\\vec{AB}\\times\\vec{AC})\\cdot\\vec{AS}|$. Warum $\\frac16$? $|(\\vec a\\times\\vec b)\\cdot\\vec c|$ ist das Volumen eines schiefen Quaders (Spat). Ein Dreieck ist die Hälfte des Parallelogramms, eine Pyramide ein Drittel des Prismas: $\\frac12\\cdot\\frac13=\\frac16$.
+<h3>🛠️ Ebene parallel zu einer Achse</h3>Wenn die Ebene parallel zur $x_1$-Achse verläuft, kann man in Achsenrichtung beliebig weit gehen → $\\vec e_1=\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$ ist ein Spannvektor. Also $\\vec n=\\vec{PQ}\\times\\vec e_1$, dann wie oben $d$ bestimmen.
+<h3>⚠️ Typische Fehler</h3><ul><li>Mittlere Komponente des Vektorprodukts: $a_3b_1-a_1b_3$ (nicht umgekehrt!).</li><li>Probe mit dem Skalarprodukt vergessen.</li><li>Bei Spurpunkten durch einen Koeffizienten 0 teilen: Fehlt z. B. $x_3$ in der Gleichung, gibt es keinen Spurpunkt auf der $x_3$-Achse.</li></ul>`,
+
+abs:`
+<h3>🎯 Worum geht's – und wozu?</h3>Abstand heißt immer: <b>kürzeste</b> Entfernung – und die kürzeste Strecke steht immer <b>senkrecht</b> auf dem Objekt. Deshalb tauchen hier Normalenvektor, Skalarprodukt und Vektorprodukt wieder auf.
+<h3>🛠️ Punkt – Ebene (Hesse-Formel)</h3><ol><li>Ebene in Koordinatenform $n_1x_1+n_2x_2+n_3x_3=d$.</li><li>Punkt in die <b>linke</b> Seite einsetzen und $d$ abziehen.</li><li>Betrag nehmen und durch $|\\vec n|$ teilen.</li></ol>
+Warum? Setzt man einen Punkt ein, kommt 0 heraus, wenn er in der Ebene liegt – sonst etwas, das proportional zu seinem Abstand ist. Teilen durch $|\\vec n|$ macht daraus genau den Abstand.
+<h4>✍️ Beispiel (Probeklausur)</h4>$P(1|-1|0)$, $E:\\ x_1-8x_2+4x_3=0$: $|\\vec n|=\\sqrt{1+64+16}=9$, $d=\\frac{|1+8+0-0|}{9}=1$.
+<h3>🛠️ Punkt – Gerade</h3><b>Weg 1 (Formel):</b> $d=\\dfrac{|(\\vec Q-\\vec P)\\times\\vec r|}{|\\vec r|}$ – die Länge des Vektorprodukts ist eine Parallelogrammfläche, geteilt durch die Grundseite $|\\vec r|$ bleibt die Höhe = Abstand.<br><b>Weg 2 (Lotfußpunkt):</b> allgemeiner Geradenpunkt $F=\\vec P+t\\vec r$; die Verbindung $\\vec{FQ}$ muss senkrecht zu $\\vec r$ sein → $(\\vec Q-\\vec F)\\cdot\\vec r=0$ nach $t$ auflösen; Abstand $=|\\vec{FQ}|$.
+<h4>✍️ Beispiel</h4>Gerade = $x_1$-Achse ($\\vec P=\\vec 0$, $\\vec r=\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$), $Q(0|3|4)$: $\\vec Q\\times\\vec r=\\begin{pmatrix}0\\\\4\\\\-3\\end{pmatrix}$, Länge 5, $|\\vec r|=1$ → $d=5$.
+<h3>🛠️ Windschiefe Geraden</h3><ol><li>$\\vec n=\\vec r_1\\times\\vec r_2$ steht auf beiden Geraden senkrecht.</li><li>Verbindung zweier beliebiger Punkte $\\vec P_2-\\vec P_1$ auf diese Richtung projizieren: $d=\\dfrac{|(\\vec P_2-\\vec P_1)\\cdot\\vec n|}{|\\vec n|}$.</li></ol>
+Bild dazu: Man legt durch die eine Gerade eine Ebene parallel zur anderen – dann ist es wieder „Punkt – Ebene“.<br>Beispiel: $g$ = $x_1$-Achse, $h:\\vec x=\\begin{pmatrix}0\\\\0\\\\3\\end{pmatrix}+s\\begin{pmatrix}0\\\\1\\\\0\\end{pmatrix}$: $\\vec n=\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$, $d=|3|/1=3$.
+<h3>⚠️ Typische Fehler</h3><ul><li>Betrag vergessen → negativer Abstand.</li><li>Nicht durch $|\\vec n|$ geteilt.</li><li>Das $d$ der Ebenengleichung mit dem gesuchten Abstand $d$ verwechselt.</li></ul>`,
+
+kom:`
+<h3>🎯 Worum geht's – und wozu?</h3>Bei $x^2=-1$ gibt es keine reelle Lösung. Man erfindet deshalb eine neue Zahl $i$ mit $i^2=-1$. Damit hat <b>jede</b> quadratische Gleichung Lösungen. Eine komplexe Zahl $z=a+bi$ besteht aus Realteil $a$ und Imaginärteil $b$ – man kann sie als <b>Punkt in einer Ebene</b> zeichnen.
+<h3>🛠️ Rechnen</h3><ul>
+<li><b>Plus/Minus:</b> Realteile und Imaginärteile getrennt: $(3+2i)+(1-i)=4+i$.</li>
+<li><b>Mal:</b> ausmultiplizieren wie Klammern, dann $i^2=-1$ ersetzen: $(3+2i)(1-i)=3-3i+2i-2i^2=3-i+2=5-i$.</li>
+<li><b>Geteilt:</b> mit dem <b>Konjugierten des Nenners</b> erweitern. Warum? $(c+di)(c-di)=c^2+d^2$ ist reell – so verschwindet $i$ aus dem Nenner.<br>$\\dfrac{3+2i}{1-i}=\\dfrac{(3+2i)(1+i)}{(1-i)(1+i)}=\\dfrac{3+5i+2i^2}{2}=\\dfrac{1+5i}{2}=0{,}5+2{,}5i$</li></ul>
+<h3>🛠️ Gaußsche Zahlenebene (Klick-Aufgaben)</h3>Realteil nach <b>rechts</b>, Imaginärteil nach <b>oben</b>: $2-3i$ liegt bei 2 rechts, 3 runter.<ul><li>$\\bar z$ (konjugiert) = Spiegelung an der waagerechten Achse: Vorzeichen vor $i$ umdrehen.</li><li>$-z$ = Spiegelung am Ursprung: beide Vorzeichen umdrehen.</li><li>$i\\cdot z$ = Drehung um 90° gegen den Uhrzeigersinn: $i(2+i)=2i+i^2=-1+2i$.</li></ul>
+Erst ausrechnen, dann klicken!
+<h3>🛠️ Quadratische Gleichungen</h3>pq-Formel wie gewohnt: $z=-\\frac p2\\pm\\sqrt{\\frac{p^2}{4}-q}$. Ist der Ausdruck unter der Wurzel negativ: $\\sqrt{-4}=\\sqrt4\\cdot\\sqrt{-1}=2i$.
+<h4>✍️ Beispiel</h4>$z^2-6z+13=0$: $p=-6,\\ q=13$ → $z=3\\pm\\sqrt{9-13}=3\\pm\\sqrt{-4}=3\\pm2i$. Die beiden Lösungen sind immer zueinander konjugiert.
+<h3>⚠️ Typische Fehler</h3><ul><li>$i^2$ stehen lassen statt durch $-1$ ersetzen.</li><li>Bei der Division nur den Nenner, nicht den Zähler mit dem Konjugierten multipliziert.</li><li>Vorzeichen von $p$ in der pq-Formel: $-\\frac p2$ bei $p=-6$ ist $+3$.</li></ul>`,
+
+pol:`
+<h3>🎯 Worum geht's – und wozu?</h3>Statt „wie weit rechts, wie weit oben“ beschreibt die Polarform eine komplexe Zahl durch <b>Länge $r$</b> und <b>Winkel $\\varphi$</b> (gemessen von der positiven reellen Achse). Vorteil: Multiplizieren, Potenzieren und Wurzelziehen werden ganz einfach – <b>Längen multiplizieren, Winkel addieren</b>.
+<h3>🛠️ $a+bi$ → Polarform</h3><ol><li>$r=\\sqrt{a^2+b^2}$</li><li>$\\varphi=\\arctan\\frac ba$</li><li><b>Quadrant prüfen!</b> Ist $a<0$ (Punkt links), musst du $180°$ addieren – der Taschenrechner kennt nur die rechte Hälfte.</li></ol>
+Beispiel $z=-2+2i$: $r=\\sqrt8\\approx2{,}83$, $\\arctan\\frac{2}{-2}=-45°$, aber $a<0$ → $\\varphi=-45°+180°=135°$. Kontrolle mit Skizze: links oben, passt.
+<h3>🛠️ Polarform → $a+bi$</h3>$a=r\\cos\\varphi$, $b=r\\sin\\varphi$ (Euler: $e^{i\\varphi}=\\cos\\varphi+i\\sin\\varphi$).<br>$2e^{i\\pi/3}=2(\\cos60°+i\\sin60°)=2\\left(\\tfrac12+i\\tfrac{\\sqrt3}{2}\\right)=1+i\\sqrt3$.
+<h3>🛠️ n-te Wurzeln: $z^n=w$</h3><ol><li>$w$ in Polarform: $r$, $\\varphi$.</li><li>Betrag aller Lösungen: $\\sqrt[n]{r}$.</li><li>Startwinkel $\\frac{\\varphi}{n}$, dann immer $\\frac{360°}{n}$ weiter: $\\varphi_k=\\frac{\\varphi}{n}+k\\cdot\\frac{360°}{n}$, $k=0,\\dots,n-1$.</li></ol>
+<b>Warum mehrere Lösungen?</b> Der Winkel $\\varphi$ ist dasselbe wie $\\varphi+360°$, $\\varphi+720°$ … Beim Teilen durch $n$ ergeben diese aber verschiedene Winkel. Die $n$ Lösungen bilden ein regelmäßiges n-Eck.
+<h4>✍️ Beispiel</h4>$z^3=8i$: $r=8$, $\\varphi=90°$ → Betrag $\\sqrt[3]8=2$, Winkel $30°,\\ 150°,\\ 270°$. Probe für $270°$: $z=-2i$, $(-2i)^3=-8i^3=8i$ ✓
+<h3>🛠️ Logarithmus: $e^z=w$</h3>Mit $z=x+iy$ ist $e^z=e^x\\cdot e^{iy}$ – also ist $e^x$ der Betrag und $y$ der Winkel von $w$:$$z=\\ln r+i(\\varphi+2k\\pi)$$Beispiel $e^z=2i$: $r=2$, $\\varphi=\\frac\\pi2$ → $z=\\ln2+i\\frac\\pi2\\approx0{,}693+1{,}571i$ (für $k=0$). Hier im <b>Bogenmaß</b> rechnen!
+<h3>⚠️ Typische Fehler</h3><ul><li>+180° bei negativem Realteil vergessen – häufigster Fehler überhaupt.</li><li>Grad und Bogenmaß gemischt.</li><li>Bei Wurzeln nur eine Lösung angegeben oder $360°$ nicht durch $n$ geteilt.</li></ul>`,
+
+poly:`
+<h3>🎯 Worum geht's – und wozu?</h3>Polynome kann man wie Zahlen <b>mit Rest teilen</b>. Das brauchst du, um Nullstellen abzuspalten (z. B. eine erratene Nullstelle aus einem Polynom 3. Grades herausziehen) und um schnell zu prüfen, ob $x_0$ eine Nullstelle ist.
+<h3>🛠️ Polynomdivision mit dem Horner-Schema</h3>Für die Division durch $(x-x_0)$:<ol><li>Koeffizienten der Reihe nach hinschreiben – <b>fehlende Potenzen mit 0</b>.</li><li>Ersten Koeffizienten herunterholen.</li><li>Mit $x_0$ multiplizieren, unter den nächsten Koeffizienten schreiben, addieren.</li><li>Wiederholen. Die <b>letzte Zahl ist der Rest</b>, die anderen sind die Koeffizienten von $q(x)$.</li></ol>
+<h4>✍️ Beispiel</h4>$(x^3-2x^2+3x-4):(x-2)$, also $x_0=2$:
+<table class="h"><tr><td></td><td>1</td><td>−2</td><td>3</td><td>−4</td></tr><tr><td>+</td><td></td><td>2</td><td>0</td><td>6</td></tr><tr><td></td><td><b>1</b></td><td><b>0</b></td><td><b>3</b></td><td><b>2</b></td></tr></table>
+→ $q(x)=x^2+0x+3$, Rest $2$. Probe: $(x-2)(x^2+3)+2=x^3-2x^2+3x-4$ ✓
+<h3>🛠️ Restsatz: Rest ohne Division</h3>Es gilt $p(x)=(x-x_0)\\,q(x)+r$. Setzt du $x=x_0$ ein, wird die Klammer 0 und es bleibt $p(x_0)=r$. Also: <b>Rest = Funktionswert an der Stelle $x_0$</b>.<br>Beispiel: $p(2)=8-8+6-4=2$ → Rest 2 (wie oben).
+<h3>🛠️ Teilbarkeit</h3>Ohne Rest teilbar heißt Rest 0 heißt $p(x_0)=0$ – also genau dann, wenn $x_0$ eine <b>Nullstelle</b> ist.
+<h3>⚠️ Typische Fehler</h3><ul><li>Bei $(x+3)$ ist $x_0=-3$, nicht $+3$!</li><li>Fehlende Potenz (z. B. kein $x^2$) nicht als 0 eingetragen → alles verschoben.</li><li>Im Horner-Schema subtrahiert statt addiert.</li></ul>`,
+}).forEach(([id,h])=>TOPICS.find(t=>t.id===id).lern=h);
