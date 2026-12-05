@@ -2,7 +2,7 @@
 // nutzt de, tn, mc, mcq, QB, G, SUBJ aus index.html
 
 // Zuordnungsaufgabe: {Kategorie:[Beispiele]} → Beispiel ziehen, Kategorie wählen
-function cls(map,q,sol){const ks=Object.keys(map),k=pick(ks),it=pick(map[k]);return mc(q(it),k,ks.filter(x=>x!==k),sol?sol(k,it):'')}
+function cls(map,q,sol){const ks=Object.keys(map),k=pick(ks),it=pick(map[k]);return mc(q(it),k,ks.filter(x=>x!==k),sol?sol(k,it):`Richtig: <b>${k}</b>`)}
 
 const LM_SEQ=['Rahmenvereinbarung','Implementierung','Detailvereinbarung','Arbeitsvorbereitung','Leistungsfreigabe','Leistungserbringung','Leistungskontrolle','Leistungsdokumentation','Leistungsabnahme','Leistungsverwaltung','Leistungsverbesserung'];
 const LM_PH={
