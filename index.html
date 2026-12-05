@@ -75,10 +75,24 @@ details[open]>.sol{animation:rise .3s ease-out}
 .choices button.sel{animation:sel .25s ease-out}
 @keyframes broke{0%{transform:scale(1)}35%{transform:scale(1.5)}55%{transform:scale(1.5) rotate(-14deg)}75%{transform:scale(1.5) rotate(10deg)}100%{transform:scale(1)}}
 .hearts .broke{display:inline-block;animation:broke .7s ease-out}
-@keyframes toast{0%{opacity:0;transform:translate(-50%,-20px) scale(.9)}12%,85%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-10px)}}
-.toast{position:fixed;top:4.2rem;left:50%;transform:translateX(-50%);z-index:10;background:var(--gold);color:#22223b;font-weight:700;padding:.6rem 1.2rem;border-radius:99px;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:toast 2.6s ease-out forwards}
+/* Level-Aufstieg: Vollbild-Feier */
+.lvlup{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle,rgba(108,76,245,.55) 0,rgba(20,17,31,.35) 45%,transparent 75%);animation:lvFade 3.2s ease-out forwards}
+.lvlup .rays{position:absolute;width:min(120vmin,900px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(rgba(242,169,0,.55) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 68%);mask:radial-gradient(circle,#000 18%,transparent 68%);animation:lvRays 3.2s ease-out forwards}
+.lvlup .ring{position:absolute;width:10rem;aspect-ratio:1;border-radius:50%;border:6px solid var(--gold);animation:lvRing 1s .25s ease-out both}
+.lvlup .badge{position:relative;width:10rem;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fff6c9,#f2a900 55%,#b87400);color:#3b2600;box-shadow:0 0 0 6px #fff4,0 0 60px 15px rgba(242,169,0,.7);animation:lvBadge 1s cubic-bezier(.2,1.6,.4,1) both,lvPulse 1.2s 1s ease-in-out 2}
+.lvlup .badge small{font-weight:800;letter-spacing:.25em;font-size:.85rem}
+.lvlup .badge b{font-size:4.2rem;line-height:1;font-weight:900;text-shadow:0 2px 0 #fff8}
+.lvlup .msg{position:relative;margin-top:1.4rem;color:#fff;font-size:1.6rem;font-weight:900;letter-spacing:.04em;text-shadow:0 3px 14px #000a,0 0 22px rgba(242,169,0,.9);animation:lvMsg .6s .45s ease-out both}
+.lvlup .spark{position:absolute;font-size:1.6rem;animation:lvSpark 1.4s cubic-bezier(.1,.8,.3,1) both}
+@keyframes lvFade{0%{opacity:0}8%,80%{opacity:1}100%{opacity:0}}
+@keyframes lvRays{0%{transform:scale(.2) rotate(0)}30%{transform:scale(1) rotate(40deg)}100%{transform:scale(1.1) rotate(160deg)}}
+@keyframes lvRing{0%{transform:scale(.6);opacity:1}100%{transform:scale(3.2);opacity:0}}
+@keyframes lvBadge{0%{transform:scale(0) rotate(-200deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes lvPulse{50%{transform:scale(1.08);box-shadow:0 0 0 10px #fff6,0 0 90px 30px rgba(242,169,0,.85)}}
+@keyframes lvMsg{0%{opacity:0;transform:translateY(20px) scale(.8)}100%{opacity:1;transform:none}}
+@keyframes lvSpark{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--r));opacity:0}}
 #lvl.bump{animation:bump .4s,glow .9s}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.conf{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.conf,.lvlup .spark,.lvlup .ring{display:none}}
 table.h{border-collapse:collapse;margin:.5rem 0;display:block;max-width:100%;overflow-x:auto;position:relative}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:.15rem 0;position:relative}   /* lange Formeln scrollen in der Karte statt die Seite zu verbreitern */
 table.h td{border:1px solid var(--line);padding:.2rem .6rem;text-align:center}
@@ -148,8 +162,11 @@ const tex=el=>{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{
 const stars=n=>n>=30?'★★★':n>=15?'★★☆':n>=5?'★☆☆':'☆☆☆';
 function toggleTheme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('mq-theme',t)}catch(e){}hud()}
 const bump=(id,t)=>{const e=$(id),o=e.textContent;if(o&&o!==t){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}e.textContent=t;return o};
-function hud(){$('theme').textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙';const lv='Level '+(Math.floor(S.xp/100)+1),o=bump('lvl',lv);if(o&&o!==lv)toast('⬆️ '+lv+' erreicht!');$('xpbar').style.width=(S.xp%100)+'%';bump('xp',S.xp+' XP');bump('streak','🔥 '+S.streak)}
-function toast(t){const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+function hud(){$('theme').textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙';const lv='Level '+(Math.floor(S.xp/100)+1),o=bump('lvl',lv);if(o&&o!==lv)levelUp(Math.floor(S.xp/100)+1);$('xpbar').style.width=(S.xp%100)+'%';bump('xp',S.xp+' XP');bump('streak','🔥 '+S.streak)}
+function levelUp(n){document.querySelector('.lvlup')?.remove();const e=document.createElement('div');e.className='lvlup';e.setAttribute('role','status');
+  e.innerHTML=`<div class="rays"></div><div class="ring"></div><div class="badge" aria-hidden="true"><small>LEVEL</small><b>${n}</b></div><div class="msg">Level ${n} erreicht!</div>`+
+    Array.from({length:28},(_,i)=>{const a=i/28*2*Math.PI,d=30+Math.random()*25;return`<span class="spark" aria-hidden="true" style="--dx:${Math.cos(a)*d}vmin;--dy:${Math.sin(a)*d}vmin;--r:${ri(-200,200)}deg;animation-delay:${.2+Math.random()*.2}s">${pick(['⭐','✨','🌟','💛','🎉'])}</span>`}).join('');
+  document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}
 function confetti(){for(let i=0;i<18;i++){const e=document.createElement('span');e.className='conf';e.textContent=pick(['🎉','⭐','✨','🧮','💜']);e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),1700)}}
 function show(html){const a=$('app'),lost=!a.contains(document.activeElement)||document.activeElement===document.body;a.innerHTML=html;tex(a);hud();scrollTo(0,0);if(lost||!a.contains(document.activeElement))a.focus({preventScroll:true})}
 
