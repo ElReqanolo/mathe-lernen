@@ -18,11 +18,13 @@ const {chromium}=require('playwright');
     ALL.map(t=>t.id).forEach((id,i,a)=>{if(a.indexOf(id)!==i)bad.push('Themen-ID doppelt: '+id)});   // S.t ist fächerübergreifend nach ID
     for(const t of ALL){if(!t.lern)bad.push('Erklärung fehlt: '+t.id)}
     for(const t of ALL)for(const [k,h] of [['Spickzettel',t.theory],['Formeln',t.formeln||''],['Erklärung',t.lern||'']]){d.innerHTML=h;tex(d);const e=d.querySelector('.katex-error');if(e)bad.push(k+' '+t.id+': '+e.title)}
-    // Joker: nie die richtige Antwort ausblenden, eingetragene Werte müssen stimmen
-    for(const f of Object.keys(SUBJ)){S.f=f;for(const t of fach().topics())for(let k=0;k<5;k++){S.joker=5;start(t.id);const g=cur.g;
-      while($('jok')&&S.joker>0)$('jok').click();
+    // Tipp-Joker: nie die richtige Antwort ausblenden, eingetragene Werte müssen stimmen
+    for(const f of Object.keys(SUBJ)){S.f=f;for(const t of fach().topics())for(let k=0;k<5;k++){S.tip=5;start(t.id);const g=cur.g;
+      while($('tip')&&S.tip>0)$('tip').click();
       if(g.choices&&document.querySelector(`.ch[data-i="${g.correct}"]`).disabled)bad.push('Joker blendet richtige Antwort aus: '+t.id);
       if(g.fields&&!document.querySelector('.fields input:not([readonly])')&&correct(g)!==true)bad.push('Joker trägt falschen Wert ein: '+t.id)}}
+    // Überspringen: neue Aufgabe, Boss-Platz, Leben und Serie bleiben
+    S.f='mathe';S.skip=2;S.streak=4;start(null);{const n=cur.n,l=cur.lives,g=cur.g;$('skp').click();if(cur.n!==n||cur.lives!==l||S.streak!==4||S.skip!==1||cur.g===g)bad.push('Überspringen kaputt')}
     // Parser
     const t=[['1,5',1.5],['3/4',.75],['sqrt(2)',Math.SQRT2],['2√3',2*Math.sqrt(3)],['3pi/4',3*Math.PI/4],['-2',-2],['2^3',8],['40.000',40000],['1.234,5',1234.5],['12,5 %',12.5],['0.5',.5],['-1.500',-1500],['2 500 €',2500]];
     t.forEach(([s,v])=>{if(Math.abs(parseNum(s)-v)>1e-9)bad.push('parse '+s)});

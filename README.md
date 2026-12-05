@@ -2,7 +2,7 @@
 
 Spielerische Lernseite für mehrere Fächer: `index.html` im Browser öffnen (läuft offline, KaTeX liegt in `katex/`). Startseite = Fachauswahl; XP, Level und Serie zählen fächerübergreifend.
 
-**Level-Belohnungen:** Jeder Aufstieg bringt +1 🃏 Joker (max. 5; blendet bei Auswahlfragen die Hälfte der falschen Antworten aus oder trägt bei Rechenaufgaben einen Wert ein – dann halbe XP). Ränge von Neuling (Level 1) bis Legende (Level 20), ab Level 5 und 10 je ein Extra-Leben im Boss-Kampf.
+**Level-Belohnungen:** Jeder Aufstieg bringt je einen Joker (max. 5 pro Sorte): 💡 **Tipp** blendet bei Auswahlfragen die Hälfte der falschen Antworten aus oder trägt bei Rechenaufgaben einen Wert ein (dann halbe XP); ⏭️ **Überspringen** tauscht die Aufgabe gegen eine neue, ohne Leben oder Serie zu verlieren. Ränge von Neuling (Level 1) bis Legende (Level 20), ab Level 5 und 10 je ein Extra-Leben im Boss-Kampf.
 
 Jedes Thema hat zuerst eine **Erklärung** (worum es geht, wie die Aufgabentypen gelöst werden und warum, Beispiel, typische Fehler – Feld `lern`, gesammelt am Ende jeder Fach-Datei), danach geht es ans Üben. Zu jedem Thema mit Formeln (Mathe, BWL, Bau) gibt es neben dem Spickzettel eine **Formelsammlung** – einzeln am Thema oder gesammelt pro Fach (`formeln:FS([Name, Formel], …)` im Thema).
 
