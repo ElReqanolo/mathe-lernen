@@ -14,10 +14,12 @@ Jedes Thema hat zuerst eine **Erklärung** (worum es geht, wie die Aufgabentypen
 
 **Facility Management** (`fm.js`, FM1 Grundlagen Teil 1–3): Was ist FM? · Berufsbild & Einsatzbereiche · FM-Modell DIN EN 15221 · Vom Gebäudedienst zum FM-Prozess (GEFMA 650-2) · FM vs. Gebäudemanagement · Leistungsmodell · Funktionsmodell (RealFM) · Servicegliederung DIN 32736 & EN 15221.
 
+**Steuerlehre** (`steuer.js`, DHBW Betriebliche Steuerlehre 2026, Klausur 30 Min/30 P ohne Gesetz und Paragraphen): Öffentliche Abgaben & Steuerbegriff · Einteilung der Steuern & Grundbegriffe · Rechtsquellen & wirtschaftliche Betrachtung · Zuständigkeit · Bekanntgabe & Fristen · Verwaltungsakt, Bescheid & Verjährung · Rechtsbehelfe · Einkommensteuer-Begriffe · Aufgabe 5 & 6 (Gewerbe- und Körperschaftsteuer, mit neuen Zahlen bei jedem Aufruf).
+
 ## Aufbau
 
 - `index.html` – Seitengerüst, Design und Spiellogik (Quiz, Boss-Kampf, XP, Speicherstand) plus gemeinsame Helfer (`ri`, `pick`, `shuffle`, `de`, `tn`, `mc`, `mcq`, Fragenbank `QB`).
-- `mathe.js`, `bwl.js`, `bau.js`, `fm.js` – je ein Fach: Generatoren (`Object.assign(G,{…})`), Themenliste und Eintrag `SUBJ.<fach>={…}`.
+- `mathe.js`, `bwl.js`, `bau.js`, `fm.js`, `steuer.js` – je ein Fach: Generatoren (`Object.assign(G,{…})`), Themenliste und Eintrag `SUBJ.<fach>={…}`.
 - `katex/` – KaTeX 0.16.11 für die Formeln (MIT-Lizenz, siehe `katex/LICENSE`).
 
 Ein neues Fach: eigene `<fach>.js` nach diesem Muster anlegen und in `index.html` unter den anderen Fach-Dateien einbinden. Themen-IDs müssen über alle Fächer eindeutig sein (der Selbsttest prüft das).
